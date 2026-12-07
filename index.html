@@ -467,7 +467,7 @@
   .nav-dot-alert.show { display: block; }
 
   /* =========================================================
-     MAIN MENU — ORNATE DARK-GOLD CARD LAYOUT (INSPIRED BY IMAGE 1)
+     MAIN MENU — ORNATE DARK-GOLD CARD LAYOUT
      ========================================================= */
   #menu-screen {
     background: linear-gradient(90deg, rgba(6,7,14,0.84) 0%, rgba(6,8,18,0.34) 44%, rgba(6,8,18,0.03) 100%);
@@ -1268,7 +1268,7 @@
     100% { opacity: 0; transform: translate(-50%, -56px) scale(0.88); }
   }
 
-  /* TOUCH CONTROLS & POWER-UP BUTTON */
+  /* TOUCH CONTROLS & DUAL POWER-UP BUTTONS */
   .hud-controls { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; pointer-events: none; }
   .left-controls-wrap {
     display: flex;
@@ -1277,10 +1277,17 @@
     gap: 8px;
     pointer-events: none;
   }
+  .powerup-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: 8px;
+    pointer-events: none;
+  }
   .powerup-btn {
     position: relative;
-    width: clamp(54px, 7.6vw, 68px);
-    height: clamp(54px, 7.6vw, 68px);
+    width: clamp(50px, 6.8vw, 62px);
+    height: clamp(50px, 6.8vw, 62px);
     border-radius: 50%;
     border: 2.5px solid #ffd84d;
     background: radial-gradient(circle at 35% 30%, #ff9900, #b91c1c 62%, #2b0909 100%);
@@ -1296,18 +1303,28 @@
     box-shadow: 0 0 18px rgba(255, 115, 0, 0.78), inset 0 0 10px rgba(255, 235, 120, 0.45);
     animation: powerReadyGlow 1.6s infinite ease-in-out;
     transition: transform 0.08s ease, opacity 0.15s ease;
-    margin-left: 12px;
   }
   @keyframes powerReadyGlow {
     0%, 100% { box-shadow: 0 0 14px rgba(255, 115, 0, 0.7), inset 0 0 8px rgba(255, 235, 120, 0.4); }
     50% { box-shadow: 0 0 24px rgba(255, 200, 0, 0.95), inset 0 0 14px rgba(255, 245, 160, 0.7); }
   }
+  .powerup-btn.nova {
+    border-color: #7ef2ff;
+    background: radial-gradient(circle at 35% 30%, #00d4ff, #4f46e5 62%, #130933 100%);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.78), inset 0 0 10px rgba(180, 248, 255, 0.45);
+    animation: novaReadyGlow 1.6s infinite ease-in-out;
+  }
+  @keyframes novaReadyGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(0, 212, 255, 0.7), inset 0 0 8px rgba(180, 248, 255, 0.4); }
+    50% { box-shadow: 0 0 24px rgba(126, 242, 255, 0.98), inset 0 0 14px rgba(220, 252, 255, 0.75); }
+  }
   .powerup-btn:active, .powerup-btn.pressed { transform: scale(0.9); }
-  .powerup-btn svg { width: 25px; height: 25px; fill: #fff6d1; filter: drop-shadow(0 0 6px #ffae00); }
+  .powerup-btn svg { width: 22px; height: 22px; fill: #fff6d1; filter: drop-shadow(0 0 6px #ffae00); }
+  .powerup-btn.nova svg { fill: #e0fbff; filter: drop-shadow(0 0 6px #00d4ff); }
   .powerup-btn .lbl {
-    font-size: 8px;
+    font-size: 7.5px;
     font-weight: 900;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin-top: 1px;
     text-shadow: 0 1px 3px #000;
     pointer-events: none;
@@ -1411,7 +1428,8 @@
     .fighter-card { width: 48px; height: 54px; }
     .carousel-arrow-btn { width: 24px; height: 54px; }
     #hud-screen { padding: 6px 14px 8px; }
-    .powerup-btn { width: 48px; height: 48px; margin-left: 8px; }
+    .powerup-row { margin-left: 4px; gap: 6px; }
+    .powerup-btn { width: 46px; height: 46px; }
     .left-controls-wrap { gap: 5px; }
     .dpad-area { width: 102px; height: 102px; }
     .action-cluster { width: 168px; height: 130px; }
@@ -1611,7 +1629,7 @@
           </div>
         </nav>
 
-        <div style="font-size:10px;color:#e0e7ff;text-shadow:0 1px 3px #000;">v11.4 • Sunny Arena • Offline Ready</div>
+        <div style="font-size:10px;color:#e0e7ff;text-shadow:0 1px 3px #000;">v11.5 • Sunny Arena • Offline Ready</div>
       </div>
 
       <div class="menu-right">
@@ -1731,11 +1749,17 @@
 
       <div class="hud-controls">
         <div class="left-controls-wrap">
-          <!-- POWERFUL POWER-UP BUTTON ABOVE JOYSTICK -->
-          <button class="powerup-btn" id="btn-powerup" aria-label="Fire Power Up">
-            <svg viewBox="0 0 24 24"><path d="M13.5 2.1c.6 3.7-1.9 5.9-3.7 8-1.4 1.6-2 3.1-1.3 4.8-.9-.6-1.5-1.5-1.7-2.6-2 1.8-2.8 4.4-2.1 6.8C5.5 21.8 8.3 23 11.4 23c4.6 0 8.1-3.4 8.1-8 0-4.9-3.5-8.6-6-12.9z"/></svg>
-            <span class="lbl" id="lbl-powerup">FIRE (2)</span>
-          </button>
+          <!-- DUAL POWER-UP BUTTONS ABOVE JOYSTICK -->
+          <div class="powerup-row">
+            <button class="powerup-btn" id="btn-powerup" aria-label="Fire Power Up">
+              <svg viewBox="0 0 24 24"><path d="M13.5 2.1c.6 3.7-1.9 5.9-3.7 8-1.4 1.6-2 3.1-1.3 4.8-.9-.6-1.5-1.5-1.7-2.6-2 1.8-2.8 4.4-2.1 6.8C5.5 21.8 8.3 23 11.4 23c4.6 0 8.1-3.4 8.1-8 0-4.9-3.5-8.6-6-12.9z"/></svg>
+              <span class="lbl" id="lbl-powerup">FIRE (2)</span>
+            </button>
+            <button class="powerup-btn nova" id="btn-powerup2" aria-label="Celestial Nova Power Up">
+              <svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 11-12h-6l1-8z"/></svg>
+              <span class="lbl" id="lbl-powerup2">NOVA (2)</span>
+            </button>
+          </div>
 
           <div class="dpad-area" id="joystick-zone">
             <div class="dpad-arrows">
@@ -1748,7 +1772,7 @@
           </div>
         </div>
 
-        <div class="pc-hint">PC: A/D Move (Double-Tap/Hold Fast Run) • W Jump • S Crouch • E Fire Power • J Punch • K Kick • L Slash • Shift Guard</div>
+        <div class="pc-hint">PC: A/D Move • W Jump • S Crouch • E Fire Power • Q Nova Power • J Punch • K Kick • L Slash • Shift Guard</div>
 
         <div class="action-cluster">
           <button class="act-btn" id="btn-slash">
@@ -1949,6 +1973,19 @@ const ARENA_MISSIONS = [
 ];
 
 /* ============================================================================
+   [EASY EDIT 4B] FREE FIRE STYLE LOBBY ENTRY ANIMATION FILES
+   ----------------------------------------------------------------------------
+   পরে শুধু এখানে আপনার ডাউনলোড করা অ্যানিমেশন ফাইলের নাম বসিয়ে দেবেন (যেমন: './lobby_walk.fbx'):
+   (দ্রষ্টব্য: এখানে Fast Run নেই এবং লবিতেও ব্যবহার হবে না)
+   ============================================================================ */
+const LOBBY_ANIM_FILES = {
+  lobby_walk:    '', // ক্যারেক্টার সিলেক্ট করলে হেঁটে হেঁটে লবিতে আসার অ্যানিমেশন (যেমন: './lobby_walk.fbx')
+  lobby_action1: '', // লবিতে প্রথম অ্যাকশন যেমন বাম/ডান দিকে আগুন বা কিক (যেমন: './lobby_fire.fbx')
+  lobby_action2: '', // লবিতে দ্বিতীয় অ্যাকশন যেমন লাথি/স্ল্যাশ/ফ্লিপ (যেমন: './lobby_kick.fbx')
+  lobby_idle:    ''  // সব অ্যাকশন শেষে লবিতে দাঁড়িয়ে থাকার পোজ (যেমন: './lobby_idle.fbx', খালি থাকলে Idle.fbx চলবে)
+};
+
+/* ============================================================================
    [EASY EDIT 4] ANIMATION FILES (.fbx অথবা .glb ফাইল)
    ============================================================================ */
 const ANIM_CANDIDATES = {
@@ -1982,13 +2019,17 @@ const ANIM_CANDIDATES = {
   air_slash:    ['./Sword And Shield Slash (1).fbx', './animations/Sword And Shield Slash (1).fbx'],
   crouch_punch: ['./Female Crouch Pose.fbx', './animations/Female Crouch Pose.fbx'],
   crouch_kick:  ['./Leg Sweep.fbx', './animations/Leg Sweep.fbx'],
-  dash_f:       ['./Fast Run.fbx', './animations/Fast Run.fbx'],
   dodge_b:      ['./Step Backward.fbx', './animations/Step Backward.fbx'],
   block_hit:    ['./Sword And Shield Impact.fbx', './animations/Sword And Shield Impact.fbx'],
   parry:        ['./Sword And Shield Impact.fbx', './animations/Sword And Shield Impact.fbx'],
   stagger:      ['./Big Hit To Head.fbx', './animations/Big Hit To Head.fbx'],
   stand_up:     ['./Kip Up.fbx', './animations/Kip Up.fbx'],
-  intro:        ['./Standing Taunt Battlecry.fbx', './animations/Standing Taunt Battlecry.fbx']
+  intro:        ['./Standing Taunt Battlecry.fbx', './animations/Standing Taunt Battlecry.fbx'],
+  // Lobby Entry Slots (LOBBY_ANIM_FILES থেকে অটোমেটিক যুক্ত হয়)
+  lobby_walk:    LOBBY_ANIM_FILES.lobby_walk    ? [LOBBY_ANIM_FILES.lobby_walk]    : [],
+  lobby_action1: LOBBY_ANIM_FILES.lobby_action1 ? [LOBBY_ANIM_FILES.lobby_action1] : [],
+  lobby_action2: LOBBY_ANIM_FILES.lobby_action2 ? [LOBBY_ANIM_FILES.lobby_action2] : [],
+  lobby_idle:    LOBBY_ANIM_FILES.lobby_idle    ? [LOBBY_ANIM_FILES.lobby_idle]    : []
 };
 
 /* ============================================================================
@@ -2006,8 +2047,8 @@ const GTA_LOADING_CONFIG = {
     },
     {
       image: './20261122_003919.png',
-      title: 'UNLEASH FIRE POWER & KATANA',
-      tip: 'Tap FIRE POWER above the joystick to launch a blazing wave, or press SLASH (L) for Dragon Katana strikes!'
+      title: 'UNLEASH FIRE & NOVA POWER',
+      tip: 'Tap FIRE or NOVA above the joystick for blazing waves & Celestial Perfect Hits, or press SLASH (L)!'
     },
     {
       image: './20261122_003612.png',
@@ -2040,21 +2081,21 @@ const SPLASH_AND_ANNOUNCEMENT_CONFIG = {
 
 /* ============================================================================
    [EASY EDIT 7] ACTION BUTTON IMAGES (ফাইট বাটনগুলোর ছবি এখানে বসাতে পারবেন)
+   ----------------------------------------------------------------------------
+   প্রতিটি বাটনে আপনার পছন্দের ছবির ফাইলের নাম বসালেই (যেমন: './fire_btn.png') অটোমেটিক
+   বাটনের ছবিটি বসে যাবে। খালি ('') রাখলে ডিফল্ট আইকন দেখাবে।
    ============================================================================ */
 const ACTION_BUTTON_IMAGES = {
-  powerup: '', // উদাহরণ: './fire_power.png' (খালি থাকলে ফায়ার SVG আইকন দেখাবে)
-  slash:   '',
-  punch:   '',
-  kick:    '',
-  block:   ''
+  powerup:  '', // Fire Power-Up বাটনের ছবি (যেমন: './btn_fire.png')
+  powerup2: '', // Nova / Storm Power-Up বাটনের ছবি (যেমন: './btn_nova.png')
+  slash:    '', // Katana Slash বাটনের ছবি (যেমন: './btn_katana.png')
+  punch:    '', // Punch বাটনের ছবি (যেমন: './btn_punch.png')
+  kick:     '', // Kick বাটনের ছবি (যেমন: './btn_kick.png')
+  block:    ''  // Guard বাটনের ছবি (যেমন: './btn_guard.png')
 };
 
 /* ============================================================================
    [EASY EDIT 10] HOME MENU CARD IMAGES (হোম পেজের BATTLE MODE, HEROES, STORE কার্ডের ছবি)
-   ----------------------------------------------------------------------------
-   এখানে আপনার ছবির ফাইলের নাম বসিয়ে দিলেই কার্ডগুলোর ব্যাকগ্রাউন্ডে ছবিটি বসে যাবে!
-   উদাহরণ: battleMode: './battle_banner.jpg', heroes: './heroes.png', store: './store.png'
-   খালি ('') রাখলে ডার্ক-গোল্ড গ্রেডিয়েন্ট ডিজাইন দেখাবে।
    ============================================================================ */
 const HOME_MENU_CARD_IMAGES = {
   battleMode: '20261207_071128.png',
@@ -2063,7 +2104,20 @@ const HOME_MENU_CARD_IMAGES = {
 };
 
 /* ============================================================================
-   [EASY EDIT 8] SHOP KATANAS (এখানে নতুন নতুন Katana এবং Price যোগ করতে পারবেন!)
+   [EASY EDIT 8] SHOP KATANAS (এখানে নিজের নতুন নতুন Katana .glb/.fbx ফাইল যোগ করুন!)
+   ----------------------------------------------------------------------------
+   বর্তমানে দোকানে শুধুমাত্র ১টি আসল Dragon Katana রাখা আছে (কোনো বাড়তি রঙ ছাড়া)।
+   ভবিষ্যতে নতুন কাটানা যোগ করতে নিচের উদাহরণের মতো কমা (,) দিয়ে নতুন অবজেক্ট যোগ করুন:
+   {
+     id: 'my_new_katana',
+     name: 'Samurai Spirit Blade',
+     desc: 'Custom forged katana.',
+     file: './my_new_katana.glb',
+     icon: './my_new_katana.png',
+     currency: 'coin', // অথবা 'diamond'
+     price: 500,
+     damageBonus: 8
+   }
    ============================================================================ */
 const SHOP_KATANAS = [
   {
@@ -2075,52 +2129,7 @@ const SHOP_KATANAS = [
     currency: 'coin',
     price: 0,
     damageBonus: 0,
-    tintColor: null,
     unlockedByDefault: true
-  },
-  {
-    id: 'crimson_samurai',
-    name: 'Crimson Fang Katana',
-    desc: 'Tempered crimson steel infused with blazing dojo embers.',
-    file: './katana_with_dragon.glb',
-    icon: '',
-    currency: 'coin',
-    price: 650,
-    damageBonus: 4,
-    tintColor: 0xff3b30
-  },
-  {
-    id: 'azure_storm',
-    name: 'Azure Storm Blade',
-    desc: 'Lightning-etched katana channeling swift thunder strikes.',
-    file: './katana_with_dragon.glb',
-    icon: '',
-    currency: 'coin',
-    price: 1200,
-    damageBonus: 7,
-    tintColor: 0x00d4ff
-  },
-  {
-    id: 'golden_shogun',
-    name: 'Golden Shogun Katana',
-    desc: 'Royal ceremonial blade crafted for true arena masters.',
-    file: './katana_with_dragon.glb',
-    icon: '',
-    currency: 'diamond',
-    price: 45,
-    damageBonus: 10,
-    tintColor: 0xffb800
-  },
-  {
-    id: 'shadow_eclipse',
-    name: 'Shadow Eclipse Katana',
-    desc: 'Mythic dark-violet edge forged from eclipse obsidian.',
-    file: './katana_with_dragon.glb',
-    icon: '',
-    currency: 'diamond',
-    price: 90,
-    damageBonus: 14,
-    tintColor: 0xa855f7
   }
 ];
 
@@ -2145,7 +2154,8 @@ const ONE_SHOT_ANIMS = new Set([
   'punch', 'punch_2', 'punch_3', 'crouch_punch', 'air_punch',
   'kick', 'kick_2', 'kick_3', 'crouch_kick', 'air_kick',
   'slash', 'slash_2', 'air_slash',
-  'dodge_b', 'intro', 'knockdown', 'victory', 'jump', 'crouch'
+  'dodge_b', 'intro', 'knockdown', 'victory', 'jump', 'crouch',
+  'lobby_action1', 'lobby_action2'
 ]);
 
 const CLAMP_FINISH_ANIMS = new Set(['knockdown', 'katana_hit', 'victory', 'crouch']);
@@ -2165,10 +2175,10 @@ const ANIM_FALLBACKS = {
   stagger: 'hit',
   block_hit: 'block',
   parry: 'block',
-  dash_f: 'walk_f',
   dodge_b: 'walk_b',
   intro: 'idle',
-  stand_up: 'idle'
+  stand_up: 'idle',
+  lobby_idle: 'idle'
 };
 
 const FIGHTERS = CHARACTER_LIST.map((c) => ({
@@ -2180,7 +2190,7 @@ const FIGHTERS = CHARACTER_LIST.map((c) => ({
   defenseMult: 0.9 + ((c.defense || 85) / 100) * 0.18
 }));
 
-const CACHE_NAME = 'war-legend-offline-v14';
+const CACHE_NAME = 'war-legend-offline-v15';
 const PROGRESS_KEY = 'war_legend_mission_progress_v1';
 const PLAYER_DATA_KEY = 'war_legend_player_economy_v1';
 const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches;
@@ -2242,6 +2252,7 @@ function saveProgress() {
 function loadPlayerData() {
   const today = getTodayKey();
   const week = getWeekKey();
+  const validIds = new Set(SHOP_KATANAS.map((k) => k.id));
   const defaultKatanas = SHOP_KATANAS.filter((k) => k.unlockedByDefault || k.price === 0).map((k) => k.id);
   if (!defaultKatanas.length && SHOP_KATANAS[0]) defaultKatanas.push(SHOP_KATANAS[0].id);
 
@@ -2270,7 +2281,10 @@ function loadPlayerData() {
       if (Number.isFinite(parsed.diamonds) && parsed.diamonds >= 0) base.diamonds = Math.min(99999, Math.floor(parsed.diamonds));
       if (Number.isFinite(parsed.xp) && parsed.xp >= 0) base.xp = Math.floor(parsed.xp);
       if (Number.isFinite(parsed.level) && parsed.level >= 1) base.level = Math.floor(parsed.level);
-      if (Array.isArray(parsed.ownedKatanas)) base.ownedKatanas = Array.from(new Set([...defaultKatanas, ...parsed.ownedKatanas]));
+      if (Array.isArray(parsed.ownedKatanas)) {
+        const filteredOwned = parsed.ownedKatanas.filter((id) => validIds.has(id));
+        base.ownedKatanas = Array.from(new Set([...defaultKatanas, ...filteredOwned]));
+      }
       if (typeof parsed.equippedKatana === 'string' && base.ownedKatanas.includes(parsed.equippedKatana)) base.equippedKatana = parsed.equippedKatana;
       if (Number.isFinite(parsed.lastAdTime)) base.lastAdTime = parsed.lastAdTime;
       if (parsed.stats && typeof parsed.stats === 'object') Object.assign(base.stats, parsed.stats);
@@ -2470,11 +2484,12 @@ function trySafeFullscreen() {
 
 function applyActionButtonImages() {
   const btnMap = {
-    powerup: document.getElementById('btn-powerup'),
-    slash:   document.getElementById('btn-slash'),
-    punch:   document.getElementById('btn-punch'),
-    kick:    document.getElementById('btn-kick'),
-    block:   document.getElementById('btn-block')
+    powerup:  document.getElementById('btn-powerup'),
+    powerup2: document.getElementById('btn-powerup2'),
+    slash:    document.getElementById('btn-slash'),
+    punch:    document.getElementById('btn-punch'),
+    kick:     document.getElementById('btn-kick'),
+    block:    document.getElementById('btn-block')
   };
   for (const [key, btn] of Object.entries(btnMap)) {
     const src = ACTION_BUTTON_IMAGES[key];
@@ -2820,6 +2835,10 @@ class SoundManager {
         osc.type = 'sawtooth'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(70, now + 0.32);
         gain.gain.setValueAtTime(0.26, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
         osc.start(now); osc.stop(now + 0.35);
+      } else if (type === 'nova') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(140, now + 0.38);
+        gain.gain.setValueAtTime(0.28, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+        osc.start(now); osc.stop(now + 0.42);
       } else if (type === 'hit') {
         osc.type = 'square'; osc.frequency.setValueAtTime(145, now); osc.frequency.exponentialRampToValueAtTime(35, now + 0.16);
         gain.gain.setValueAtTime(0.28, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.17);
@@ -2912,6 +2931,9 @@ async function cacheAllImagesAndIcons() {
   }
   for (const val of Object.values(HOME_MENU_CARD_IMAGES)) {
     if (val) await cacheUrlSilently(val);
+  }
+  for (const k of SHOP_KATANAS) {
+    if (k.icon) await cacheUrlSilently(k.icon);
   }
   await cacheUrlSilently('./logo.png');
 }
@@ -3951,11 +3973,11 @@ async function streamAllAssets(onProgress) {
 }
 
 /* ============================================================
-   8. POOLED SPARKS, STARBURST IMPACTS, SHOCKWAVES, FIREBALLS & POPUPS
+   8. POOLED SPARKS, STARBURST IMPACTS, SHOCKWAVES, AURA, FIREBALL & CELESTIAL NOVA
    ============================================================ */
 const SPARK_POOL = [];
 const sparkGeo = new THREE.OctahedronGeometry(0.34, 0);
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 12; i++) {
   const mesh = new THREE.Mesh(sparkGeo, new THREE.MeshBasicMaterial({ color: 0xffd000, transparent: true, opacity: 0 }));
   mesh.visible = false;
   scene.add(mesh);
@@ -3964,14 +3986,14 @@ for (let i = 0; i < 10; i++) {
 
 const WAVE_POOL = [];
 const waveGeo = new THREE.RingGeometry(0.16, 0.32, 16);
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 8; i++) {
   const mesh = new THREE.Mesh(waveGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0 }));
   mesh.visible = false;
   scene.add(mesh);
   WAVE_POOL.push({ mesh, life: 0, active: false });
 }
 
-// Anime/MK Style Starburst Cross Impact (Inspired by Images 2 & 3!)
+// Starburst Cross Impact
 const STAR_POOL = [];
 function createStarburstGroup() {
   const g = new THREE.Group();
@@ -3990,14 +4012,14 @@ function createStarburstGroup() {
   scene.add(g);
   return g;
 }
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 6; i++) {
   STAR_POOL.push({ group: createStarburstGroup(), life: 0, active: false });
 }
 
 function spawnStarburstImpact(x, y, primaryColor = 0xffe484, secondaryColor = 0xff3b1f) {
   const slot = STAR_POOL.find(s => !s.active) || STAR_POOL[0];
   slot.active = true;
-  slot.life = 0.34;
+  slot.life = 0.36;
   slot.group.position.set(x, y, 0.55);
   slot.group.rotation.z = (Math.random() - 0.5) * 0.45;
   slot.group.scale.setScalar(0.55);
@@ -4005,6 +4027,44 @@ function spawnStarburstImpact(x, y, primaryColor = 0xffe484, secondaryColor = 0x
   slot.group.userData.mats[0].opacity = 1;
   slot.group.userData.mats[1].color.setHex(secondaryColor);
   slot.group.userData.mats[1].opacity = 0.95;
+  slot.group.visible = true;
+}
+
+// Rising Celestial Power-Up Aura Pillars (Pooled)
+const AURA_POOL = [];
+function createAuraGroup() {
+  const g = new THREE.Group();
+  const matRing = new THREE.MeshBasicMaterial({ color: 0x00e5ff, side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false });
+  const matGold = new THREE.MeshBasicMaterial({ color: 0xffd700, side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false });
+  const ring1 = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.72, 24), matRing);
+  ring1.rotation.x = -Math.PI / 2;
+  const ring2 = new THREE.Mesh(new THREE.RingGeometry(0.76, 0.96, 24), matGold);
+  ring2.rotation.x = -Math.PI / 2;
+  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.75, 2.6, 16, 1, true), matRing);
+  pillar.position.y = 1.3;
+  g.add(ring1, ring2, pillar);
+  g.userData.mats = [matRing, matGold];
+  g.visible = false;
+  scene.add(g);
+  return g;
+}
+for (let i = 0; i < 4; i++) {
+  AURA_POOL.push({ group: createAuraGroup(), life: 0, maxLife: 0.55, active: false });
+}
+
+function spawnPowerAura(x, primaryHex = 0x00e5ff, secondaryHex = 0xffd700) {
+  const slot = AURA_POOL.find(a => !a.active) || AURA_POOL[0];
+  slot.active = true;
+  slot.life = 0.55;
+  slot.maxLife = 0.55;
+  slot.group.position.set(x, 0.05, 0);
+  slot.group.scale.set(0.75, 0.55, 0.75);
+  slot.group.userData.mats[0].color.setHex(primaryHex);
+  slot.group.userData.mats[0].opacity = 0.85;
+  slot.group.userData.mats[1].color.setHex(secondaryHex);
+  slot.group.userData.mats[1].
+  color.setHex(secondaryHex);
+  slot.group.userData.mats[1].opacity = 0.9;
   slot.group.visible = true;
 }
 
@@ -4052,7 +4112,7 @@ function spawnHitSpark(x, y, colorHex, isHeavy = false) {
   }
 }
 
-/* ---- BLAZING FIREBALL PROJECTILES FOR POWER-UP ---- */
+/* ---- BLAZING FIREBALL PROJECTILES FOR POWER-UP 1 ---- */
 const PROJECTILE_POOL = [];
 function createFireballMesh() {
   const g = new THREE.Group();
@@ -4095,12 +4155,64 @@ for (let i = 0; i < 4; i++) {
   });
 }
 
+/* ---- CELESTIAL NOVA CRESCENT WAVE PROJECTILES FOR POWER-UP 2 ---- */
+const NOVA_POOL = [];
+function createNovaWaveMesh() {
+  const g = new THREE.Group();
+  const core = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.32, 1),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  const outerHalo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.52, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.52 })
+  );
+  const crescent1 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.62, 0.085, 8, 20, Math.PI * 1.25),
+    new THREE.MeshBasicMaterial({ color: 0x7ef2ff })
+  );
+  crescent1.rotation.z = -Math.PI * 0.62;
+  const crescent2 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.44, 0.065, 8, 18, Math.PI * 1.4),
+    new THREE.MeshBasicMaterial({ color: 0xffd700 })
+  );
+  crescent2.rotation.z = Math.PI * 0.35;
+  const beam = new THREE.Mesh(
+    new THREE.ConeGeometry(0.38, 1.55, 10),
+    new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.68 })
+  );
+  beam.rotation.z = Math.PI / 2;
+  beam.position.x = -0.72;
+
+  g.add(outerHalo, core, crescent1, crescent2, beam);
+  g.visible = false;
+  scene.add(g);
+  return g;
+}
+for (let i = 0; i < 3; i++) {
+  NOVA_POOL.push({
+    mesh: createNovaWaveMesh(),
+    active: false,
+    owner: null,
+    target: null,
+    dir: 1,
+    speed: 17.5,
+    life: 0
+  });
+}
+
 function clearAllProjectiles() {
   for (const pr of PROJECTILE_POOL) {
     pr.active = false;
     pr.owner = null;
     pr.target = null;
     pr.mesh.visible = false;
+  }
+  for (const np of NOVA_POOL) {
+    np.active = false;
+    np.owner = null;
+    np.target = null;
+    np.mesh.visible = false;
   }
 }
 
@@ -4118,6 +4230,20 @@ function spawnFirePowerProjectile(owner, target) {
   spawnHitSpark(slot.mesh.position.x, slot.mesh.position.y, 0xff7b00, false);
 }
 
+function spawnNovaPowerProjectile(owner, target) {
+  const slot = NOVA_POOL.find(p => !p.active) || NOVA_POOL[0];
+  slot.active = true;
+  slot.owner = owner;
+  slot.target = target;
+  slot.dir = owner.facing || 1;
+  slot.speed = 17.5;
+  slot.life = 1.6;
+  slot.mesh.position.set(owner.group.position.x + slot.dir * 0.8, owner.group.position.y + 1.25, 0.18);
+  slot.mesh.scale.set(slot.dir, 1, 1);
+  slot.mesh.visible = true;
+  spawnStarburstImpact(slot.mesh.position.x, slot.mesh.position.y, 0x7ef2ff, 0xffd700);
+}
+
 function updateProjectiles(dt) {
   for (const pr of PROJECTILE_POOL) {
     if (!pr.active) continue;
@@ -4133,12 +4259,10 @@ function updateProjectiles(dt) {
         pr.active = false;
         pr.mesh.visible = false;
 
-        // Massive Fire + Starburst explosion like Images 2 & 3!
         spawnHitSpark(hitX, hitY, 0xff4500, true);
         spawnStarburstImpact(hitX, hitY, 0xfff08a, 0xff2a00);
         spawnDustRing(hitX, 1.25);
 
-        // Apply power-up damage & trigger katana_hit ONCE cleanly!
         pr.target.applyPowerUpKatanaHit(42, hitX, hitY, pr.dir);
         if (pr.owner) {
           pr.owner.comboCount++;
@@ -4151,6 +4275,42 @@ function updateProjectiles(dt) {
     if (pr.life <= 0 || Math.abs(pr.mesh.position.x) > 11.5) {
       pr.active = false;
       pr.mesh.visible = false;
+    }
+  }
+
+  for (const np of NOVA_POOL) {
+    if (!np.active) continue;
+    np.life -= dt;
+    np.mesh.position.x += np.dir * np.speed * dt;
+    np.mesh.rotation.x += dt * 10;
+    np.mesh.rotation.z += dt * 14 * np.dir;
+
+    if (np.target && np.target.hp > 0) {
+      const dx = Math.abs(np.mesh.position.x - np.target.group.position.x);
+      if (dx <= 1.05) {
+        const hitX = np.target.group.position.x;
+        const hitY = np.target.group.position.y + 1.2;
+        np.active = false;
+        np.mesh.visible = false;
+
+        spawnHitSpark(hitX, hitY, 0x00d4ff, true);
+        spawnStarburstImpact(hitX, hitY, 0xffffff, 0x00d4ff);
+        spawnStarburstImpact(hitX, hitY, 0xffd700, 0x6366f1);
+        spawnPowerAura(hitX, 0x00d4ff, 0xffd700);
+        spawnDustRing(hitX, 1.5);
+
+        np.target.applyPowerUp2NovaHit(48, hitX, hitY, np.dir);
+        if (np.owner) {
+          np.owner.comboCount++;
+          np.owner.comboResetTimer = 2.6;
+        }
+        continue;
+      }
+    }
+
+    if (np.life <= 0 || Math.abs(np.mesh.position.x) > 11.5) {
+      np.active = false;
+      np.mesh.visible = false;
     }
   }
 }
@@ -4191,7 +4351,7 @@ function spawnDmgPopup(worldX, worldY, text, color) {
 }
 
 /* ============================================================
-   9. FIGHTER CONTROLLER (FAST COMBAT, FAST RUN, POWER-UP & GROUNDING)
+   9. FIGHTER CONTROLLER (NO FAST RUN + DUAL POWER-UPS + FREE FIRE LOBBY SEQUENCE)
    ============================================================ */
 function buildProceduralFighter(fighterCfg) {
   const root = new THREE.Group();
@@ -4247,9 +4407,6 @@ class Fighter {
     this.hitAnimType = 'hit';
     this.hitRecoilTimer = 0;
     this.knockbackVx = 0;
-    this.dashVx = 0;
-    this.dashCooldown = 0;
-    this.forwardHoldTime = 0;
     this.blocking = false; this.blockElapsed = 0; this.crouching = false;
     this.hitFlashTimer = 0;
     this.comboCount = 0; this.comboResetTimer = 0;
@@ -4258,6 +4415,8 @@ class Fighter {
     this.slashCooldown = 0;
     this.powerupCharges = 2;
     this.powerupCooldown = 0;
+    this.powerup2Charges = 2;
+    this.powerup2Cooldown = 0;
     this.mixer = null; this.actions = {}; this.currentAction = null;
     this.isProcedural = false; this.animClock = 0; this.modelRoot = null;
     this.baseModelY = 0;
@@ -4269,8 +4428,14 @@ class Fighter {
     this.builtinAnims = [];
     this._flashMats = [];
 
+    // Free Fire style Lobby Entry sequence state
+    this.lobbyPhase = 'idle';
+    this.lobbyTimer = 0;
+    this._lobbyStartedWithCustom = false;
+
     this.buildVisual(); this.buildGroundAndHalo();
     scene.add(this.group);
+    if (this.isShowcase) this.startLobbySequence();
   }
 
   resolveAnimKey(name) {
@@ -4360,25 +4525,6 @@ class Fighter {
 
   upgradeToLoadedModel() { if (this.isProcedural && assetCache.models[this.cfg.id]) this.buildVisual(); }
 
-  applyKatanaTint(katanaObj, tintHex) {
-    if (!tintHex || !katanaObj) return;
-    katanaObj.traverse((c) => {
-      if (c.isMesh && c.material) {
-        const mats = Array.isArray(c.material) ? c.material : [c.material];
-        const cloned = mats.map((m) => {
-          const mc = m.clone();
-          if (mc.color) mc.color.lerp(new THREE.Color(tintHex), 0.55);
-          if (mc.emissive) {
-            mc.emissive.setHex(tintHex);
-            if (mc.emissiveIntensity !== undefined) mc.emissiveIntensity = 0.35;
-          }
-          return mc;
-        });
-        c.material = Array.isArray(c.material) ? cloned : cloned[0];
-      }
-    });
-  }
-
   attachKatana(forceRefresh = false) {
     if (forceRefresh && this.katanaAttached && this.katanaParent) {
       this.katanaParent.remove(this.katanaAttached);
@@ -4394,7 +4540,6 @@ class Fighter {
       const rig = this.modelRoot.userData.rig;
       if (!rig || !rig.armR) return;
       const katana = baseModel.clone();
-      this.applyKatanaTint(katana, katCfg ? katCfg.tintColor : null);
       const box = getAccurateMeshBox(katana);
       const sz = new THREE.Vector3(); box.getSize(sz);
       const rawLen = Math.max(sz.x, sz.y, sz.z, 0.1);
@@ -4419,7 +4564,6 @@ class Fighter {
     if (!handBone) return;
 
     const katana = baseModel.clone();
-    this.applyKatanaTint(katana, katCfg ? katCfg.tintColor : null);
     this.modelRoot.updateMatrixWorld(true);
     const box = getAccurateMeshBox(katana);
     const sz = new THREE.Vector3(); box.getSize(sz);
@@ -4461,7 +4605,7 @@ class Fighter {
         const n = clip.name.toLowerCase();
         const mapKey =
           n.includes('idle') ? 'idle' :
-          (n.includes('walk') || n.includes('run')) ? 'walk_f' :
+          n.includes('walk') ? 'walk_f' :
           n.includes('jump') ? 'jump' :
           n.includes('punch') ? 'punch' :
           n.includes('kick') ? 'kick' :
@@ -4485,7 +4629,116 @@ class Fighter {
       }
     }
 
-    this.playAnim(this.state || 'idle');
+    if (this.isShowcase) {
+      const hasCustomLobby = !!(this.actions.lobby_walk || this.actions.lobby_action1 || this.actions.lobby_action2 || this.actions.lobby_idle);
+      if (hasCustomLobby && !this._lobbyStartedWithCustom) {
+        this.startLobbySequence();
+      } else {
+        this.playAnim(this.lobbyPhase === 'idle' ? 'lobby_idle' : this.state);
+      }
+    } else {
+      this.playAnim(this.state || 'idle');
+    }
+  }
+
+  /* ---- FREE FIRE STYLE LOBBY ENTRY SEQUENCE (NO FAST RUN) ---- */
+  startLobbySequence() {
+    if (!this.isShowcase) return;
+    const hasWalk = !!this.actions.lobby_walk;
+    const hasA1 = !!this.actions.lobby_action1;
+    const hasA2 = !!this.actions.lobby_action2;
+    this._lobbyStartedWithCustom = hasWalk || hasA1 || hasA2 || !!this.actions.lobby_idle;
+
+    if (hasWalk) {
+      this.lobbyPhase = 'walk';
+      this.group.position.x = -1.75;
+      this.group.rotation.y = Math.PI / 2;
+      this.state = 'lobby_walk';
+      this.playAnim('lobby_walk', 1.0);
+    } else if (hasA1) {
+      this.lobbyPhase = 'action1';
+      this.group.position.x = 0.35;
+      this.lobbyTimer = this.getClipDuration('lobby_action1', 1.3);
+      this.state = 'lobby_action1';
+      this.playAnim('lobby_action1', 1.0);
+      spawnPowerAura(0.35, 0xff7b00, 0xffd700);
+    } else if (hasA2) {
+      this.lobbyPhase = 'action2';
+      this.group.position.x = 0.35;
+      this.lobbyTimer = this.getClipDuration('lobby_action2', 1.3);
+      this.state = 'lobby_action2';
+      this.playAnim('lobby_action2', 1.0);
+      spawnDustRing(0.35, 0.9);
+    } else {
+      this.lobbyPhase = 'idle';
+      this.group.position.x = 0.35;
+      this.state = 'idle';
+      this.playAnim('lobby_idle', 1.0);
+    }
+  }
+
+  updateShowcase(dt) {
+    this.animClock += dt;
+
+    if (this.lobbyPhase === 'walk') {
+      this.group.position.x += 1.95 * dt;
+      this.group.rotation.y = THREE.MathUtils.lerp(this.group.rotation.y, Math.PI / 2, 1 - Math.exp(-8 * dt));
+      if (this.group.position.x >= 0.35) {
+        this.group.position.x = 0.35;
+        if (this.actions.lobby_action1) {
+          this.lobbyPhase = 'action1';
+          this.state = 'lobby_action1';
+          this.lobbyTimer = this.getClipDuration('lobby_action1', 1.3);
+          this.playAnim('lobby_action1', 1.0);
+          spawnPowerAura(0.35, 0xff7b00, 0xffd700);
+        } else if (this.actions.lobby_action2) {
+          this.lobbyPhase = 'action2';
+          this.state = 'lobby_action2';
+          this.lobbyTimer = this.getClipDuration('lobby_action2', 1.3);
+          this.playAnim('lobby_action2', 1.0);
+          spawnDustRing(0.35, 0.95);
+        } else {
+          this.lobbyPhase = 'idle';
+          this.state = 'idle';
+          this.playAnim('lobby_idle', 1.0);
+        }
+      }
+    } else if (this.lobbyPhase === 'action1') {
+      this.group.rotation.y = THREE.MathUtils.lerp(this.group.rotation.y, -0.68 + menuUserYaw, 1 - Math.exp(-7 * dt));
+      this.lobbyTimer -= dt;
+      if (this.lobbyTimer <= 0) {
+        if (this.actions.lobby_action2) {
+          this.lobbyPhase = 'action2';
+          this.state = 'lobby_action2';
+          this.lobbyTimer = this.getClipDuration('lobby_action2', 1.3);
+          this.playAnim('lobby_action2', 1.0);
+          spawnDustRing(0.35, 0.95);
+        } else {
+          this.lobbyPhase = 'idle';
+          this.state = 'idle';
+          this.playAnim('lobby_idle', 1.0);
+        }
+      }
+    } else if (this.lobbyPhase === 'action2') {
+      this.group.rotation.y = THREE.MathUtils.lerp(this.group.rotation.y, 0.28 + menuUserYaw, 1 - Math.exp(-7 * dt));
+      this.lobbyTimer -= dt;
+      if (this.lobbyTimer <= 0) {
+        this.lobbyPhase = 'idle';
+        this.state = 'idle';
+        this.playAnim('lobby_idle', 1.0);
+      }
+    } else {
+      this.group.rotation.y = THREE.MathUtils.lerp(this.group.rotation.y, -0.35 + menuUserYaw, 1 - Math.exp(-8 * dt));
+    }
+
+    if (this.katanaAttached) this.katanaAttached.visible = false;
+
+    if (this.mixer) {
+      this.mixer.update(dt);
+      this.groundCharacterByBones(dt);
+    } else {
+      this.updateProceduralPose();
+    }
   }
 
   buildGroundAndHalo() {
@@ -4536,11 +4789,11 @@ class Fighter {
     this.currentAction = next;
   }
 
-  setHitFlash(active) {
+  setHitFlash(active, flashHex = 0xff3b22) {
     for (let i = 0; i < this._flashMats.length; i++) {
       const m = this._flashMats[i];
       if (active) {
-        m.emissive.setHex(0xff3b22);
+        m.emissive.setHex(flashHex);
         if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.4;
       } else if (m.userData.origEmissive) {
         m.emissive.copy(m.userData.origEmissive);
@@ -4549,26 +4802,13 @@ class Fighter {
     }
   }
 
-  triggerDash(dir) {
-    if (this.hp <= 0 || STATE.roundFreeze > 0 || !this.onGround || this.blocking || this.dashCooldown > 0) return;
-    if (['punch', 'kick', 'slash', 'powerup', 'hit', 'stand_up', 'knockdown', 'victory', 'dash_f', 'dodge_b', 'block_hit', 'parry', 'intro'].includes(this.state)) return;
-    const isForward = (dir * this.facing) > 0;
-    const dashKey = isForward ? 'dash_f' : 'dodge_b';
-    this.state = dashKey;
-    this.dashVx = dir * (isForward ? 8.2 : 6.9);
-    this.stateTimer = isForward ? 0.48 : Math.min(0.42, this.getClipDuration(dashKey, 0.34));
-    this.dashCooldown = 0.58;
-    this.playAnim(dashKey, isForward ? 1.32 : 1.15);
-    spawnDustRing(this.group.position.x, 0.72);
-  }
-
   triggerPowerUp(opponent) {
     if (this.hp <= 0 || STATE.roundFreeze > 0) return;
     if (this.powerupCharges <= 0 || this.powerupCooldown > 0) return;
     if (['hit', 'stand_up', 'knockdown', 'victory', 'intro'].includes(this.state)) return;
 
     this.powerupCharges = Math.max(0, this.powerupCharges - 1);
-    this.powerupCooldown = 12.0; // Balanced anti-spam cooldown (max 2 per round)
+    this.powerupCooldown = 12.0;
 
     this.state = 'powerup';
     this.currentAttackAnim = null;
@@ -4581,11 +4821,49 @@ class Fighter {
     this.playAnim(castKey, 1.45);
     sound.play('fire');
     shakeCamera(0.16);
+    spawnPowerAura(this.group.position.x, 0xff5500, 0xffb800);
     spawnDustRing(this.group.position.x, 1.05);
     spawnDmgPopup(this.group.position.x, 2.25, 'FIRE POWER!', '#ff9900');
 
     if (opponent) {
       spawnFirePowerProjectile(this, opponent);
+    }
+  }
+
+  /* ---- NEW POWER-UP 2: CELESTIAL NOVA (BEAUTIFUL ANIMATION + GUARANTEED PERFECT HIT!) ---- */
+  triggerPowerUp2(opponent) {
+    if (this.hp <= 0 || STATE.roundFreeze > 0) return;
+    if (this.powerup2Charges <= 0 || this.powerup2Cooldown > 0) return;
+    if (['hit', 'stand_up', 'knockdown', 'victory', 'intro'].includes(this.state)) return;
+
+    this.powerup2Charges = Math.max(0, this.powerup2Charges - 1);
+    this.powerup2Cooldown = 14.0;
+
+    this.state = 'powerup2';
+    this.currentAttackAnim = null;
+    this.blocking = false;
+    this.queuedAction = null;
+    this.attackApplied = true;
+    this.stateTimer = 0.62;
+
+    if (this.onGround) {
+      this.vy = 4.1;
+      this.onGround = false;
+    }
+
+    const novaAnim = this.actions.air_slash ? 'air_slash' : (this.actions.slash_2 ? 'slash_2' : (this.actions.kick_3 ? 'kick_3' : 'slash'));
+    this.playAnim(novaAnim, 1.32);
+    sound.play('nova');
+    sound.play('sword');
+    shakeCamera(0.22);
+
+    spawnPowerAura(this.group.position.x, 0x00d4ff, 0xffd700);
+    spawnStarburstImpact(this.group.position.x, this.group.position.y + 1.25, 0x7ef2ff, 0xffd700);
+    spawnDustRing(this.group.position.x, 1.25);
+    spawnDmgPopup(this.group.position.x, 2.35, 'CELESTIAL NOVA!', '#7ef2ff');
+
+    if (opponent) {
+      spawnNovaPowerProjectile(this, opponent);
     }
   }
 
@@ -4598,7 +4876,7 @@ class Fighter {
     this.hp = Math.max(0, this.hp - dmg);
     this.blocking = false;
     this.hitFlashTimer = 0.22;
-    this.setHitFlash(true);
+    this.setHitFlash(true, 0xff3b22);
     if (this.isPlayer) triggerDamageVignette();
 
     spawnDmgPopup(sparkX, 2.25, `FIRE BLAST -${dmg}!`, '#ff5500');
@@ -4616,7 +4894,6 @@ class Fighter {
       this.stateTimer = this.getClipDuration('knockdown', 2.4);
       this.playAnim('knockdown', 1.0);
     } else if (this.actions.katana_hit) {
-      // Trigger katana_hit ONCE and cap within 2.0s so stand_up begins promptly at <= 2s!
       const rawDur = this.getClipDuration('katana_hit', 1.75);
       const targetDur = Math.min(1.85, Math.max(1.25, rawDur));
       const speedMul = rawDur > 1.85 ? (rawDur / 1.80) : 1.0;
@@ -4634,11 +4911,57 @@ class Fighter {
     }
   }
 
+  applyPowerUp2NovaHit(amount, contactX, hitY, attackerFacing) {
+    if (this.hp <= 0) return;
+    const sparkX = contactX !== null ? contactX : this.group.position.x;
+    const finalAmt = Math.max(18, Math.round(amount / (this.cfg.defenseMult || 1)));
+    const wasBlocking = this.blocking;
+    const dmg = wasBlocking ? Math.round(finalAmt * 0.78) : finalAmt;
+
+    this.hp = Math.max(0, this.hp - dmg);
+    this.blocking = false;
+    this.hitFlashTimer = 0.25;
+    this.setHitFlash(true, 0x00d4ff);
+    if (this.isPlayer) triggerDamageVignette();
+
+    spawnDmgPopup(sparkX, 2.35, wasBlocking ? `GUARD CRUSH! PERFECT HIT! -${dmg}` : `PERFECT HIT! -${dmg}`, '#ffd700');
+    sound.play('hit');
+    sound.play('nova');
+    shakeCamera(0.32);
+    STATE.hitStop = 0.095;
+
+    this.queuedAction = null;
+    this.currentAttackAnim = null;
+
+    if (this.hp <= 0) {
+      this.state = 'knockdown';
+      this.hitAnimType = 'hit';
+      this.knockbackVx = (attackerFacing || -this.facing) * 2.7;
+      this.stateTimer = this.getClipDuration('knockdown', 2.4);
+      this.playAnim('knockdown', 1.0);
+    } else if (this.actions.katana_hit) {
+      const rawDur = this.getClipDuration('katana_hit', 1.75);
+      const targetDur = Math.min(1.85, Math.max(1.25, rawDur));
+      const speedMul = rawDur > 1.85 ? (rawDur / 1.80) : 1.0;
+      this.state = 'hit';
+      this.hitAnimType = 'katana_hit';
+      this.knockbackVx = (attackerFacing || -this.facing) * 2.45;
+      this.stateTimer = targetDur;
+      this.playAnim('katana_hit', speedMul);
+    } else {
+      this.state = 'hit';
+      this.hitAnimType = 'katana_hit';
+      this.knockbackVx = (attackerFacing || -this.facing) * 2.2;
+      this.stateTimer = 1.65;
+      this.playAnim('hit', 1.0);
+    }
+  }
+
   triggerAction(type) {
     if (this.hp <= 0 || STATE.roundFreeze > 0) return;
     if (type === 'slash' && this.slashCharges <= 0) return;
-    if (['punch', 'kick', 'slash', 'powerup', 'hit', 'stand_up', 'knockdown', 'dash_f', 'dodge_b', 'block_hit', 'parry', 'intro'].includes(this.state)) {
-      if (!['hit', 'stand_up', 'knockdown', 'block_hit', 'powerup'].includes(this.state)) {
+    if (['punch', 'kick', 'slash', 'powerup', 'powerup2', 'hit', 'stand_up', 'knockdown', 'dodge_b', 'block_hit', 'parry', 'intro'].includes(this.state)) {
+      if (!['hit', 'stand_up', 'knockdown', 'block_hit', 'powerup', 'powerup2'].includes(this.state)) {
         this.queuedAction = type;
         this.queueTimer = 0.35;
       }
@@ -4686,7 +5009,6 @@ class Fighter {
     this.state = type; this.attackApplied = false; this.blocking = false;
     this.queuedAction = null; this.queueTimer = 0;
 
-    // Snappy attack durations & speed scaling so punches/kicks/slashes register without sluggish lag!
     const rawClipDur = this.getClipDuration(animKey, type === 'punch' ? 0.38 : (type === 'kick' ? 0.46 : 0.56));
     let targetDur = rawClipDur;
     let speedScale = 1.18;
@@ -4742,7 +5064,7 @@ class Fighter {
 
     this.hp = Math.max(0, this.hp - finalAmt);
     this.hitFlashTimer = isPerfect ? 0.19 : 0.14;
-    this.setHitFlash(true);
+    this.setHitFlash(true, 0xff3b22);
     if (this.isPlayer) triggerDamageVignette();
 
     spawnHitSpark(sparkX, hitY, isPerfect ? 0xffb800 : 0xff3b22, isPerfect);
@@ -4764,7 +5086,6 @@ class Fighter {
       this.playAnim('knockdown', 1.0);
       spawnDustRing(this.group.position.x, 1.1);
     } else if (attackType === 'slash' && this.actions.katana_hit) {
-      // Cap katana_hit at <= 1.85s so fighter smoothly stands up within 2 seconds!
       const rawDur = this.getClipDuration('katana_hit', 1.75);
       const targetDur = Math.min(1.85, Math.max(1.25, rawDur));
       const speedMul = rawDur > 1.85 ? (rawDur / 1.80) : 1.0;
@@ -4802,7 +5123,6 @@ class Fighter {
     }
     if (this.queueTimer > 0) { this.queueTimer -= dt; if (this.queueTimer <= 0) this.queuedAction = null; }
     if (this.hitRecoilTimer > 0) this.hitRecoilTimer = Math.max(0, this.hitRecoilTimer - dt);
-    if (this.dashCooldown > 0) this.dashCooldown = Math.max(0, this.dashCooldown - dt);
 
     if (this.slashCharges < 2) {
       this.slashCooldown -= dt;
@@ -4814,12 +5134,8 @@ class Fighter {
     if (this.powerupCooldown > 0) {
       this.powerupCooldown = Math.max(0, this.powerupCooldown - dt);
     }
-
-    if (Math.abs(this.dashVx) > 0.05 && (this.state === 'dash_f' || this.state === 'dodge_b')) {
-      this.group.position.x += this.dashVx * dt;
-      this.dashVx *= Math.exp(-3.2 * dt);
-    } else {
-      this.dashVx = 0;
+    if (this.powerup2Cooldown > 0) {
+      this.powerup2Cooldown = Math.max(0, this.powerup2Cooldown - dt);
     }
 
     if (Math.abs(this.knockbackVx) > 0.03) {
@@ -4852,7 +5168,6 @@ class Fighter {
       if (this.group.position.y <= 0) {
         this.group.position.y = 0; this.vy = 0; this.onGround = true;
         spawnDustRing(this.group.position.x, 0.65);
-        // Clear aerial attack animation on landing so character never floats in mid-air!
         if (['air_punch', 'air_kick', 'air_slash'].includes(this.currentAttackAnim)) {
           this.currentAttackAnim = null;
           if (this.stateTimer < 0.18) {
@@ -4869,7 +5184,6 @@ class Fighter {
     if (this.stateTimer > 0) {
       this.stateTimer -= dt;
       if (!this.attackApplied && ['punch', 'kick', 'slash'].includes(this.state)) {
-        // Earlier & crisper hit registration window!
         const winStart = this.attackDuration * 0.86;
         const winEnd = this.attackDuration * 0.24;
         const peakTime = this.attackDuration * 0.62;
@@ -4929,39 +5243,26 @@ class Fighter {
       }
     }
 
-    const canAct = this.hp > 0 && STATE.roundFreeze <= 0 && !['punch', 'kick', 'slash', 'powerup', 'hit', 'stand_up', 'knockdown', 'victory', 'dash_f', 'dodge_b', 'block_hit', 'parry', 'intro'].includes(this.state);
+    const canAct = this.hp > 0 && STATE.roundFreeze <= 0 && !['punch', 'kick', 'slash', 'powerup', 'powerup2', 'hit', 'stand_up', 'knockdown', 'victory', 'dodge_b', 'block_hit', 'parry', 'intro'].includes(this.state);
     if (canAct && input) {
       this.blocking = !!input.block;
       this.crouching = !!input.down && this.onGround && !this.blocking;
       if (input.jump && this.onGround && !this.blocking) {
-        this.forwardHoldTime = 0;
         this.vy = 8.2; this.onGround = false; this.state = 'jump'; this.playAnim('jump', 1.05);
       } else if (this.blocking) {
-        this.forwardHoldTime = 0;
         this.state = 'block'; this.playAnim('block');
       } else if (this.crouching) {
-        this.forwardHoldTime = 0;
         this.state = 'crouch'; this.playAnim('crouch');
       } else if (Math.abs(input.moveX) > 0.15) {
         const movingForward = (input.moveX * this.facing) > 0;
-        if (movingForward && Math.abs(input.moveX) > 0.72) {
-          this.forwardHoldTime += dt;
-        } else {
-          this.forwardHoldTime = 0;
-        }
-        // Holding forward activates Fast Run (dash_f) smoothly!
-        const isFastRunning = movingForward && this.forwardHoldTime > 0.34 && !!this.actions.dash_f;
-        const moveSpd = (isFastRunning ? 4.95 : 3.45) * this.cfg.speedMult;
+        const moveSpd = 3.45 * this.cfg.speedMult;
         this.group.position.x += input.moveX * moveSpd * dt;
-        this.state = isFastRunning ? 'dash_f' : (movingForward ? 'walk_f' : 'walk_b');
-        this.playAnim(this.state, isFastRunning ? 1.25 : 1.0);
+        this.state = movingForward ? 'walk_f' : 'walk_b';
+        this.playAnim(this.state, 1.0);
       } else {
-        this.forwardHoldTime = 0;
         this.state = this.onGround ? 'idle' : 'jump';
         this.playAnim(this.state);
       }
-    } else if (!['dash_f'].includes(this.state)) {
-      this.forwardHoldTime = 0;
     }
 
     this.group.position.x = THREE.MathUtils.clamp(this.group.position.x, -8.5, 8.5);
@@ -4980,7 +5281,7 @@ class Fighter {
     this.floorHalo.position.y = 0.028 - jumpH;
     this.floorHalo.visible = !isFallingOnFloor;
 
-    const drawKatana = (this.state === 'slash' || this.state === 'powerup');
+    const drawKatana = (this.state === 'slash' || this.state === 'powerup' || this.state === 'powerup2');
     if (this.katanaAttached) this.katanaAttached.visible = drawKatana;
     if (this.isProcedural && this.modelRoot.userData.rig && this.modelRoot.userData.rig.blade) {
       this.modelRoot.userData.rig.blade.visible = drawKatana && !this.katanaAttached;
@@ -4994,9 +5295,6 @@ class Fighter {
     }
   }
 
-  /* ============================================================================
-     GROUNDING FIX (সব Grounded Animation মাটিতে থাকবে, Air Punch ল্যান্ড করলেই নিচে নামবে!)
-     ============================================================================ */
   groundCharacterByBones(dt) {
     if (!this.modelRoot) return;
 
@@ -5077,13 +5375,12 @@ class Fighter {
       this.modelRoot.position.y = -0.32;
       r.legL.rotation.x = -0.75; r.legR.rotation.x = 0.75;
       r.torso.rotation.x = 0.25;
-    } else if (this.state === 'walk_f' || this.state === 'walk_b' || this.state === 'dash_f' || this.state === 'dodge_b') {
-      const spd = (this.state === 'dash_f' || this.state === 'dodge_b') ? 15 : 9;
-      const s = Math.sin(t * spd) * 0.6;
+    } else if (this.state === 'walk_f' || this.state === 'walk_b' || this.state === 'dodge_b' || this.state === 'lobby_walk') {
+      const s = Math.sin(t * 9) * 0.6;
       r.legL.rotation.x = s; r.legR.rotation.x = -s; r.armL.rotation.x = -s * 0.6; r.armR.rotation.x = s * 0.4;
     } else if (this.state === 'punch') { r.armL.rotation.x = -1.5; r.torso.rotation.y = -0.35; }
     else if (this.state === 'kick') { r.legR.rotation.x = -1.45; r.torso.rotation.x = -0.25; }
-    else if (this.state === 'slash' || this.state === 'powerup') { r.armR.rotation.x = -1.7 + Math.sin(t * 22) * 0.6; r.torso.rotation.x = 0.2; }
+    else if (this.state === 'slash' || this.state === 'powerup' || this.state === 'powerup2') { r.armR.rotation.x = -1.7 + Math.sin(t * 22) * 0.6; r.torso.rotation.x = 0.2; }
     else if (this.state === 'block' || this.state === 'block_hit' || this.state === 'parry') { r.armL.rotation.x = -1.1; r.armR.rotation.x = -1.1; }
     else if (this.state === 'hit') {
       if (this.hitAnimType === 'katana_hit') { this.modelRoot.rotation.x = -Math.PI / 2.2; this.modelRoot.position.y = 0.22; }
@@ -5118,7 +5415,6 @@ window.addEventListener('pointerup', () => { menuDragActive = false; });
 
 const keys = {};
 const touchInput = { moveX: 0, jump: false, down: false, block: false };
-let lastKeyDirTap = { dir: 0, time: 0 };
 
 window.addEventListener('keydown', (e) => {
   if (keys[e.code]) return;
@@ -5128,25 +5424,12 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyK') p1.triggerAction('kick');
   if (e.code === 'KeyL') p1.triggerAction('slash');
   if (e.code === 'KeyE') p1.triggerPowerUp(p2);
-
-  const dir = (e.code === 'KeyA' || e.code === 'ArrowLeft') ? -1 : ((e.code === 'KeyD' || e.code === 'ArrowRight') ? 1 : 0);
-  if (dir !== 0) {
-    const now = performance.now();
-    if (lastKeyDirTap.dir === dir && (now - lastKeyDirTap.time) < 320) {
-      p1.triggerDash(dir);
-      lastKeyDirTap.dir = 0;
-    } else {
-      lastKeyDirTap.dir = dir;
-      lastKeyDirTap.time = now;
-    }
-  }
+  if (e.code === 'KeyQ') p1.triggerPowerUp2(p2);
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
 const joyZone = document.getElementById('joystick-zone'), joyKnob = document.getElementById('joystick-knob');
 let joyActiveId = null;
-let joyFlickReady = true;
-let lastJoyFlick = { dir: 0, time: 0 };
 
 function handleJoystick(clientX, clientY) {
   const rect = joyZone.getBoundingClientRect();
@@ -5157,25 +5440,10 @@ function handleJoystick(clientX, clientY) {
   joyKnob.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px), 0)`;
   const nx = dx / maxR, ny = dy / maxR;
   touchInput.moveX = Math.abs(nx) > 0.16 ? nx : 0; touchInput.jump = ny < -0.48; touchInput.down = ny > 0.48;
-
-  if (Math.abs(nx) < 0.25) {
-    joyFlickReady = true;
-  } else if (joyFlickReady && Math.abs(nx) > 0.62 && Math.abs(ny) < 0.48 && STATE.screen === 'fight' && !STATE.paused && p1) {
-    joyFlickReady = false;
-    const dir = nx > 0 ? 1 : -1;
-    const now = performance.now();
-    if (lastJoyFlick.dir === dir && (now - lastJoyFlick.time) < 380) {
-      p1.triggerDash(dir);
-      lastJoyFlick.dir = 0;
-    } else {
-      lastJoyFlick.dir = dir;
-      lastJoyFlick.time = now;
-    }
-  }
 }
 joyZone.addEventListener('pointerdown', (e) => { e.preventDefault(); joyActiveId = e.pointerId; joyZone.setPointerCapture(e.pointerId); handleJoystick(e.clientX, e.clientY); });
 joyZone.addEventListener('pointermove', (e) => { if (e.pointerId === joyActiveId) handleJoystick(e.clientX, e.clientY); });
-const resetJoy = (e) => { if (e && e.pointerId !== undefined && e.pointerId !== joyActiveId) return; joyActiveId = null; joyFlickReady = true; joyKnob.style.transform = 'translate3d(-50%, -50%, 0)'; touchInput.moveX = 0; touchInput.jump = false; touchInput.down = false; };
+const resetJoy = (e) => { if (e && e.pointerId !== undefined && e.pointerId !== joyActiveId) return; joyActiveId = null; joyKnob.style.transform = 'translate3d(-50%, -50%, 0)'; touchInput.moveX = 0; touchInput.jump = false; touchInput.down = false; };
 joyZone.addEventListener('pointerup', resetJoy); joyZone.addEventListener('pointercancel', resetJoy);
 
 function bindActionBtn(id, action, isHold = false) {
@@ -5186,6 +5454,7 @@ function bindActionBtn(id, action, isHold = false) {
     if (isHold) touchInput.block = true;
     else if (p1 && STATE.screen === 'fight' && !STATE.paused) {
       if (action === 'powerup') p1.triggerPowerUp(p2);
+      else if (action === 'powerup2') p1.triggerPowerUp2(p2);
       else p1.triggerAction(action);
     }
   });
@@ -5193,6 +5462,7 @@ function bindActionBtn(id, action, isHold = false) {
   btn.addEventListener('pointerup', release); btn.addEventListener('pointercancel', release); btn.addEventListener('pointerleave', release);
 }
 bindActionBtn('btn-powerup', 'powerup');
+bindActionBtn('btn-powerup2', 'powerup2');
 bindActionBtn('btn-punch', 'punch'); bindActionBtn('btn-kick', 'kick');
 bindActionBtn('btn-slash', 'slash'); bindActionBtn('btn-block', 'block', true);
 
@@ -5762,7 +6032,7 @@ function renderMorePage(body) {
 
   const foot = document.createElement('div');
   foot.style.cssText = 'text-align:center;font-size:11px;color:#94a3b8;margin-top:14px;';
-  foot.textContent = 'War Legend Arena v11.4 • Fighting for Glory';
+  foot.textContent = 'War Legend Arena v11.5 • Fighting for Glory';
   body.append(grid, foot);
 }
 
@@ -5856,7 +6126,7 @@ function renderShopPage(body) {
   SHOP_KATANAS.forEach((k) => {
     const owned = PLAYER_DATA.ownedKatanas.includes(k.id);
     const equipped = PLAYER_DATA.equippedKatana === k.id;
-    const accentHex = k.tintColor ? `#${k.tintColor.toString(16).padStart(6, '0')}` : '#ffb800';
+    const accentHex = '#ffb800';
 
     const card = document.createElement('div');
     card.className = `shop-card ${equipped ? 'equipped' : ''}`;
@@ -5941,8 +6211,8 @@ function renderHelpFaqPage(body) {
     </div>
 
     <div class="faq-item">
-      <div class="faq-q">Q: How do I use the Fire Power-Up?</div>
-      <div class="faq-a">Tap the glowing <strong>FIRE</strong> button above the movement joystick (or press <strong>E</strong> on PC) to launch a blazing fireball that knocks down your opponent! (Max 2 uses per round with a 12s cooldown.)</div>
+      <div class="faq-q">Q: How do I use the Fire &amp; Nova Power-Ups?</div>
+      <div class="faq-a">Tap the glowing <strong>FIRE</strong> button (or <strong>E</strong>) to launch a blazing fireball, or tap <strong>NOVA</strong> (or <strong>Q</strong>) to leap with a Celestial Aura and unleash a spinning crescent wave that scores a guaranteed <strong>PERFECT HIT!</strong></div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Q: How do I unlock locked characters?</div>
@@ -5978,9 +6248,9 @@ function renderAboutPage(body) {
   wrap.className = 'panel-card';
   wrap.style.cssText = 'max-width:780px;margin:0 auto;line-height:1.6;font-size:12.5px;color:#cbd5e1;';
   wrap.innerHTML = `
-    <h3 style="color:var(--gold);font-size:18px;margin-bottom:6px;">War Legend Arena (v11.4)</h3>
+    <h3 style="color:var(--gold);font-size:18px;margin-bottom:6px;">War Legend Arena (v11.5)</h3>
     <p style="margin-bottom:8px;">Built with Three.js WebGL 3D Engine for smooth Landscape combat on both Mobile and PC browsers, with full Offline Asset Caching support.</p>
-    <p style="margin-bottom:8px;">Features 3-Round Dojo Combat, Blazing Fire Power-Up, Timed Guard Parries, Dragon Katana Slash Combos, Arena Unlock Missions, Daily/Weekly Missions, Achievements, and a Katana Armory Shop.</p>
+    <p style="margin-bottom:8px;">Features 3-Round Dojo Combat, Blazing Fire &amp; Celestial Nova Perfect-Hit Power-Ups, Timed Guard Parries, Dragon Katana Slash Combos, Arena Unlock Missions, Daily/Weekly Missions, Achievements, and a Katana Armory Shop.</p>
     <p>Support &amp; Inquiries: <strong style="color:var(--cyan);">${SUPPORT_EMAIL}</strong></p>
   `;
   body.appendChild(wrap);
@@ -6003,9 +6273,11 @@ const HUD = {
   slashBtn: document.getElementById('btn-slash'),
   slashLbl: document.getElementById('lbl-slash'),
   powerBtn: document.getElementById('btn-powerup'),
-  powerLbl: document.getElementById('lbl-powerup')
+  powerLbl: document.getElementById('lbl-powerup'),
+  power2Btn: document.getElementById('btn-powerup2'),
+  power2Lbl: document.getElementById('lbl-powerup2')
 };
-const _lastHud = { p1Hp: -1, p2Hp: -1, timer: -1, combo: -1, slashText: '', powerText: '' };
+const _lastHud = { p1Hp: -1, p2Hp: -1, timer: -1, combo: -1, slashText: '', powerText: '', power2Text: '' };
 
 let announceTimer = null;
 function showAnnounce(html, duration = 1.4) {
@@ -6033,7 +6305,7 @@ function spawnFightersForRound() {
   STATE.roundFreeze = 1.35;
   STATE.roundEndPhase = null;
   STATE.roundEndTimer = 0;
-  _lastHud.p1Hp = -1; _lastHud.p2Hp = -1; _lastHud.timer = -1; _lastHud.combo = -1; _lastHud.slashText = ''; _lastHud.powerText = '';
+  _lastHud.p1Hp = -1; _lastHud.p2Hp = -1; _lastHud.timer = -1; _lastHud.combo = -1; _lastHud.slashText = ''; _lastHud.powerText = ''; _lastHud.power2Text = '';
 
   if (p1.actions.intro) { p1.state = 'intro'; p1.stateTimer = STATE.roundFreeze; p1.playAnim('intro'); }
   if (p2.actions.intro) { p2.state = 'intro'; p2.stateTimer = STATE.roundFreeze; p2.playAnim('intro'); }
@@ -6092,7 +6364,6 @@ function spawnMenuShowcase() {
   if (!isFighterUnlocked(FIGHTERS[STATE.selectedHeroIdx].id)) STATE.selectedHeroIdx = 0;
   const hero = FIGHTERS[STATE.selectedHeroIdx];
   menuShowcase = new Fighter(hero, 0.35, true, true);
-  menuShowcase.group.rotation.y = -0.35;
   if (!assetCache.models[hero.id] && !isStreaming) {
     ensureFighterLoaded(hero);
   }
@@ -6238,6 +6509,14 @@ function syncHUD() {
     _lastHud.powerText = pwrTxt;
     HUD.powerLbl.textContent = pwrTxt;
     HUD.powerBtn.classList.toggle('on-cooldown', p1.powerupCharges <= 0 || p1.powerupCooldown > 0);
+  }
+  const pwr2Txt = p1.powerup2Charges <= 0
+    ? 'MAXED'
+    : (p1.powerup2Cooldown > 0 ? `${Math.ceil(p1.powerup2Cooldown)}s` : `NOVA (${p1.powerup2Charges})`);
+  if (_lastHud.power2Text !== pwr2Txt && HUD.power2Lbl && HUD.power2Btn) {
+    _lastHud.power2Text = pwr2Txt;
+    HUD.power2Lbl.textContent = pwr2Txt;
+    HUD.power2Btn.classList.toggle('on-cooldown', p1.powerup2Charges <= 0 || p1.powerup2Cooldown > 0);
   }
 }
 
@@ -6509,6 +6788,18 @@ function animate() {
     st.group.userData.mats[1].opacity = op;
     if (st.life <= 0) { st.active = false; st.group.visible = false; }
   }
+  for (let i = 0; i < AURA_POOL.length; i++) {
+    const a = AURA_POOL[i];
+    if (!a.active) continue;
+    a.life -= rawDt;
+    const prog = 1 - Math.max(0, a.life / a.maxLife);
+    a.group.scale.set(0.75 + prog * 1.45, 0.55 + prog * 0.9, 0.75 + prog * 1.45);
+    a.group.rotation.y += rawDt * 5.2;
+    const op = Math.max(0, (a.life / a.maxLife) * 0.88);
+    a.group.userData.mats[0].opacity = op;
+    a.group.userData.mats[1].opacity = op;
+    if (a.life <= 0) { a.active = false; a.group.visible = false; }
+  }
   for (let i = 0; i < DUST_POOL.length; i++) {
     const d = DUST_POOL[i];
     if (!d.active) continue;
@@ -6523,9 +6814,7 @@ function animate() {
   if (STATE.screen === 'menu') {
     if (menuShowcase) {
       if (!menuDragActive) menuUserYaw = THREE.MathUtils.lerp(menuUserYaw, 0, 1 - Math.exp(-3 * rawDt));
-      menuShowcase.group.rotation.y = -0.35 + menuUserYaw;
-      if (menuShowcase.mixer) { menuShowcase.mixer.update(rawDt); menuShowcase.groundCharacterByBones(rawDt); }
-      else { menuShowcase.animClock += rawDt; menuShowcase.updateProceduralPose(); }
+      menuShowcase.updateShowcase(rawDt);
     }
     camera.position.lerp(_menuCamPos, camLerp);
     _camLookTarget.set(0.1, 1.12, 0);
