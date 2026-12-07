@@ -1974,15 +1974,12 @@ const ARENA_MISSIONS = [
 
 /* ============================================================================
    [EASY EDIT 4B] FREE FIRE STYLE LOBBY ENTRY ANIMATION FILES
-   ----------------------------------------------------------------------------
-   পরে শুধু এখানে আপনার ডাউনলোড করা অ্যানিমেশন ফাইলের নাম বসিয়ে দেবেন (যেমন: './lobby_walk.fbx'):
-   (দ্রষ্টব্য: এখানে Fast Run নেই এবং লবিতেও ব্যবহার হবে না)
    ============================================================================ */
 const LOBBY_ANIM_FILES = {
-  lobby_walk:    '', // ক্যারেক্টার সিলেক্ট করলে হেঁটে হেঁটে লবিতে আসার অ্যানিমেশন (যেমন: './lobby_walk.fbx')
-  lobby_action1: '', // লবিতে প্রথম অ্যাকশন যেমন বাম/ডান দিকে আগুন বা কিক (যেমন: './lobby_fire.fbx')
-  lobby_action2: '', // লবিতে দ্বিতীয় অ্যাকশন যেমন লাথি/স্ল্যাশ/ফ্লিপ (যেমন: './lobby_kick.fbx')
-  lobby_idle:    ''  // সব অ্যাকশন শেষে লবিতে দাঁড়িয়ে থাকার পোজ (যেমন: './lobby_idle.fbx', খালি থাকলে Idle.fbx চলবে)
+  lobby_walk:    './Swagger Walk.fbx',
+  lobby_action1: './Fireball.fbx',
+  lobby_action2: './Front Twist Flip.fbx',
+  lobby_idle:    './Ninja Idle.fbx'
 };
 
 /* ============================================================================
@@ -2025,7 +2022,6 @@ const ANIM_CANDIDATES = {
   stagger:      ['./Big Hit To Head.fbx', './animations/Big Hit To Head.fbx'],
   stand_up:     ['./Kip Up.fbx', './animations/Kip Up.fbx'],
   intro:        ['./Standing Taunt Battlecry.fbx', './animations/Standing Taunt Battlecry.fbx'],
-  // Lobby Entry Slots (LOBBY_ANIM_FILES থেকে অটোমেটিক যুক্ত হয়)
   lobby_walk:    LOBBY_ANIM_FILES.lobby_walk    ? [LOBBY_ANIM_FILES.lobby_walk]    : [],
   lobby_action1: LOBBY_ANIM_FILES.lobby_action1 ? [LOBBY_ANIM_FILES.lobby_action1] : [],
   lobby_action2: LOBBY_ANIM_FILES.lobby_action2 ? [LOBBY_ANIM_FILES.lobby_action2] : [],
