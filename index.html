@@ -1102,229 +1102,215 @@
   .pill-btn.locked-btn { background: rgba(255,255,255,0.04); color: #94a3b8; border-color: rgba(255,255,255,0.12); }
 
   /* =========================================================
-     ORNATE SHADOW-FANTASY SETTINGS UI (MATCHING REFERENCE IMAGE)
+     ORNATE SHADOW-FIGHT STYLE SETTINGS MODAL (MATCHES REF IMAGE)
      ========================================================= */
-  #modal-panel.sf-settings-mode {
-    background:
-      radial-gradient(circle at 60% 35%, rgba(168, 118, 42, 0.22), rgba(10, 11, 14, 0.94) 68%),
-      rgba(6, 7, 10, 0.92);
+  .modal-overlay.sf-settings-mode {
+    background: radial-gradient(circle at 55% 40%, rgba(46, 33, 14, 0.90) 0%, rgba(10, 10, 12, 0.96) 75%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    padding: 12px;
+    padding: 12px 18px;
   }
-  #modal-panel.sf-settings-mode .modal-box {
-    width: min(860px, 95vw);
-    height: min(470px, 90vh);
+  .modal-overlay.sf-settings-mode .modal-box {
+    width: min(780px, 95vw);
     max-height: 90vh;
-    background:
-      radial-gradient(circle at 62% 28%, rgba(212, 160, 65, 0.16), transparent 58%),
-      linear-gradient(160deg, rgba(28, 23, 18, 0.96) 0%, rgba(12, 12, 15, 0.98) 100%);
-    border: 1.5px solid rgba(217, 167, 74, 0.55);
-    border-radius: 8px;
-    padding: 16px 26px 20px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), inset 0 0 42px rgba(217, 167, 74, 0.08);
-    position: relative;
+    background: linear-gradient(180deg, rgba(22, 18, 13, 0.92), rgba(10, 10, 12, 0.95));
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    border-radius: 6px;
+    padding: 14px 22px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 0 36px rgba(212, 168, 83, 0.08);
   }
-  #modal-panel.sf-settings-mode .modal-header {
+  .modal-overlay.sf-settings-mode .modal-header {
+    position: relative;
+    justify-content: center;
     border-bottom: none;
     padding-bottom: 6px;
-    margin-bottom: 10px;
-    justify-content: center;
-    position: relative;
-    flex-shrink: 0;
+    margin-bottom: 12px;
   }
-  #modal-panel.sf-settings-mode .modal-header h2 {
+  .modal-overlay.sf-settings-mode .modal-header h2 {
     font-family: Georgia, 'Times New Roman', serif;
     font-size: clamp(22px, 3vw, 30px);
-    font-weight: 800;
+    font-weight: 900;
     text-transform: none;
     letter-spacing: 1px;
-    color: #f0cf85;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 18px rgba(235, 178, 70, 0.45);
+    color: #f3c669;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 16px rgba(243, 198, 105, 0.25);
   }
-  #modal-panel.sf-settings-mode .close-btn {
+  .modal-overlay.sf-settings-mode .close-btn {
     position: absolute;
     left: 0;
     top: 50%;
     transform: translateY(-50%);
     width: 34px;
     height: 34px;
-    border-radius: 6px;
-    background: rgba(20, 18, 15, 0.85);
-    border: 1.5px solid rgba(217, 167, 74, 0.65);
-    color: #f0cf85;
+    border-radius: 4px;
+    background: rgba(25, 20, 14, 0.85);
+    border: 1px solid rgba(212, 168, 83, 0.55);
+    color: #f3c669;
   }
-  #modal-panel.sf-settings-mode .close-btn:hover {
-    background: rgba(217, 167, 74, 0.22);
-  }
-  #modal-panel.sf-settings-mode #modal-body {
-    flex: 1;
-    min-height: 0;
+  .sf-settings-shell {
     display: flex;
-  }
-  .sf-settings-wrap {
-    display: flex;
-    gap: clamp(14px, 3vw, 30px);
-    width: 100%;
-    height: 100%;
+    gap: 18px;
     align-items: stretch;
+    min-height: 230px;
   }
   .sf-nav-col {
-    width: clamp(135px, 24%, 195px);
+    width: clamp(132px, 22vw, 178px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
+    justify-content: center;
   }
-  .sf-tab-btn {
-    position: relative;
-    height: 38px;
+  .sf-hex-wrap {
+    padding: 1.5px;
+    background: linear-gradient(90deg, rgba(168, 132, 68, 0.45), rgba(212, 168, 83, 0.72), rgba(168, 132, 68, 0.45));
+    clip-path: polygon(11px 0%, calc(100% - 11px) 0%, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0% 50%);
+    transition: filter 0.15s ease, transform 0.12s ease;
+  }
+  .sf-hex-wrap.active {
+    background: linear-gradient(90deg, #b88732, #ffe291, #b88732);
+    filter: drop-shadow(0 0 8px rgba(243, 198, 105, 0.35));
+  }
+  .sf-hex-btn {
+    width: 100%;
     border: none;
-    background: linear-gradient(90deg, rgba(22, 19, 16, 0.92), rgba(34, 28, 22, 0.92), rgba(22, 19, 16, 0.92));
-    color: #d6c39c;
+    background: linear-gradient(180deg, rgba(22, 19, 15, 0.96), rgba(11, 10, 9, 0.98));
+    color: #d6bc84;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(12.5px, 1.45vw, 15px);
+    font-size: clamp(12px, 1.45vw, 14.5px);
     font-weight: 700;
     letter-spacing: 0.6px;
+    padding: 8px 14px;
     cursor: pointer;
-    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-    box-shadow: inset 0 0 0 1px rgba(175, 138, 72, 0.45);
-    transition: transform 0.12s ease, color 0.15s ease, background 0.15s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    text-align: center;
+    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
   }
-  .sf-tab-btn::before {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    clip-path: polygon(11px 0%, calc(100% - 11px) 0%, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0% 50%);
-    border: 1px solid rgba(217, 167, 74, 0.36);
-    pointer-events: none;
+  .sf-hex-wrap.active .sf-hex-btn {
+    background: linear-gradient(180deg, rgba(52, 40, 20, 0.96), rgba(24, 18, 10, 0.98));
+    color: #ffe39a;
   }
-  .sf-tab-btn:hover { color: #fff3d1; }
-  .sf-tab-btn.active {
-    background: linear-gradient(90deg, rgba(64, 48, 24, 0.95), rgba(112, 82, 34, 0.92), rgba(64, 48, 24, 0.95));
-    color: #ffe39b;
-    text-shadow: 0 0 8px rgba(255, 200, 90, 0.6);
-  }
-  .sf-tab-btn.active::before {
-    border-color: #f3c669;
-    box-shadow: inset 0 0 12px rgba(255, 195, 75, 0.35);
-  }
-  .sf-panel-frame {
+  .sf-panel {
     flex: 1;
-    background: rgba(12, 12, 14, 0.66);
-    border: 1.5px solid rgba(196, 154, 78, 0.48);
-    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72);
-    border-radius: 4px;
-    padding: clamp(12px, 2.2vw, 22px) clamp(14px, 2.6vw, 28px);
-    overflow-y: auto;
     position: relative;
+    background: rgba(12, 11, 10, 0.74);
+    border: 1.5px solid rgba(212, 168, 83, 0.52);
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+    padding: 14px 18px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 14px;
   }
-  .sf-panel-frame::before, .sf-panel-frame::after {
+  .sf-panel::before,
+  .sf-panel::after {
     content: '';
     position: absolute;
     width: 8px;
     height: 8px;
-    background: #d9a74a;
+    border: 1.5px solid #e6ba62;
     transform: rotate(45deg);
-    pointer-events: none;
+    background: #14110c;
   }
-  .sf-panel-frame::before { top: -5px; left: 50%; margin-left: -4px; }
-  .sf-panel-frame::after  { bottom: -5px; left: 50%; margin-left: -4px; }
+  .sf-panel::before { top: -5px; left: -5px; }
+  .sf-panel::after { bottom: -5px; right: -5px; }
 
   .sf-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding: 5px 0;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(212, 168, 83, 0.14);
   }
-  .sf-row-label {
+  .sf-row:last-child { border-bottom: none; }
+  .sf-lbl {
+    min-width: 118px;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(12.5px, 1.45vw, 15px);
-    color: #e9d7b0;
-    min-width: clamp(105px, 24%, 155px);
-    text-shadow: 0 1px 4px #000;
+    font-size: clamp(12.5px, 1.5vw, 14.5px);
+    color: #e9d199;
+    font-weight: 700;
   }
-  .sf-slider-wrap {
+  .sf-ctrl-wrap {
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+  }
+  .sf-slider-track {
+    position: relative;
+    flex: 1;
+    height: 22px;
+    display: flex;
+    align-items: center;
   }
   .sf-range {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 7px;
+    height: 5px;
     border-radius: 3px;
+    background: linear-gradient(90deg, #dfb156 var(--pct, 50%), rgba(70, 58, 38, 0.55) var(--pct, 50%));
     outline: none;
-    background: linear-gradient(90deg, #e5b357 var(--val, 50%), rgba(42, 38, 32, 0.9) var(--val, 50%));
-    border: 1px solid rgba(217, 167, 74, 0.45);
+    border: 1px solid rgba(212, 168, 83, 0.45);
     cursor: pointer;
   }
   .sf-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 16px;
-    height: 16px;
-    background: radial-gradient(circle, #fff3c4 20%, #d49b38 80%);
-    border: 2px solid #422e10;
+    width: 15px;
+    height: 15px;
+    background: linear-gradient(135deg, #ffe9a8, #b8832c);
+    border: 1.5px solid #fff3cf;
     transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(243, 198, 105, 0.7);
     cursor: pointer;
-    box-shadow: 0 0 8px rgba(255, 195, 75, 0.65);
   }
   .sf-range::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    background: radial-gradient(circle, #fff3c4 20%, #d49b38 80%);
-    border: 2px solid #422e10;
+    width: 15px;
+    height: 15px;
+    background: linear-gradient(135deg, #ffe9a8, #b8832c);
+    border: 1.5px solid #fff3cf;
     border-radius: 0;
     transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(243, 198, 105, 0.7);
     cursor: pointer;
-    box-shadow: 0 0 8px rgba(255, 195, 75, 0.65);
   }
-  .sf-val-txt {
+  .sf-val {
+    min-width: 44px;
+    text-align: right;
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 13px;
     font-weight: 700;
-    color: #e9d7b0;
-    min-width: 44px;
-    text-align: right;
+    color: #f3c669;
   }
-  .sf-choice-group {
+  .sf-opt-group {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     justify-content: flex-end;
+    flex: 1;
   }
-  .sf-choice-btn {
-    padding: 6px 14px;
-    background: rgba(24, 21, 17, 0.92);
-    border: 1px solid rgba(196, 154, 78, 0.45);
-    color: #d6c39c;
+  .sf-opt-btn {
+    padding: 5px 14px;
+    background: rgba(24, 20, 14, 0.9);
+    border: 1px solid rgba(212, 168, 83, 0.42);
+    color: #cbb687;
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 12px;
     font-weight: 700;
-    border-radius: 4px;
     cursor: pointer;
-    transition: all 0.14s ease;
+    clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0% 50%);
+    transition: background 0.14s ease, color 0.14s ease;
   }
-  .sf-choice-btn.active {
-    background: linear-gradient(180deg, #e7b85c, #a77420);
-    color: #161006;
-    border-color: #ffe8a3;
-    box-shadow: 0 0 12px rgba(231, 184, 92, 0.45);
+  .sf-opt-btn.active {
+    background: linear-gradient(180deg, #e5b75a, #a67723);
+    color: #140f08;
+    border-color: #ffe9a8;
+  }
+  @media (max-width: 560px) {
+    .sf-settings-shell { flex-direction: column; gap: 10px; }
+    .sf-nav-col { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .sf-hex-wrap { flex: 1; min-width: 78px; }
   }
 
   /* ARENA MISSION CARDS */
@@ -1665,9 +1651,6 @@
     #btn-block { width: 50px; height: 50px; left: 10px; bottom: 4px; }
     .gta-top-bar { padding: 10px 18px; }
     .gta-bottom-bar { padding: 10px 18px 14px; }
-    #modal-panel.sf-settings-mode .modal-box { padding: 10px 18px 14px; }
-    .sf-tab-btn { height: 32px; }
-    .sf-nav-col { gap: 7px; }
   }
 
   .overlay-card {
@@ -1713,7 +1696,7 @@
     <div class="gta-bottom-bar">
       <div class="gta-tip-box">
         <div class="gta-tip-title" id="gta-tip-title">COMBAT MASTERY</div>
-        <div class="gta-tip-text" id="gta-tip-text">Preparing Arena, Warriors, Animations and Audio...</div>
+        <div class="gta-tip-text" id="gta-tip-text">Preparing Shadow Arena, Fighters, Animations and Audio...</div>
       </div>
 
       <div class="gta-progress-box">
@@ -1858,7 +1841,7 @@
           </div>
         </nav>
 
-        <div style="font-size:10px;color:#e0e7ff;text-shadow:0 1px 3px #000;">v12.0 • Shadow Dojo • Offline Ready</div>
+        <div style="font-size:10px;color:#e0e7ff;text-shadow:0 1px 3px #000;">v11.5 • Shadow Arena • Offline Ready</div>
       </div>
 
       <div class="menu-right">
@@ -2025,13 +2008,13 @@
     </section>
   </div>
 
-  <!-- MODAL (FIGHTERS & ORNATE SETTINGS) -->
+  <!-- MODAL (FIGHTERS & SETTINGS) -->
   <div class="modal-overlay" id="modal-panel">
     <div class="modal-box">
       <div class="modal-header">
         <h2 id="modal-title">Title</h2>
         <button class="close-btn" id="modal-close" aria-label="Close">
-          <svg id="modal-close-ico" style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>
+          <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>
         </button>
       </div>
       <div id="modal-body"></div>
@@ -2156,14 +2139,32 @@ const CHARACTER_LIST = [
 ];
 
 /* ============================================================================
-   [EASY EDIT 2] SHADOW FIGHT 2 ARENA BACKGROUND & KATANA CONFIGURATION
-   (সব 3D Arena মডেল সরিয়ে Shadow Fight 2 স্টাইল ব্যাকগ্রাউন্ড ইমেজ দেওয়া হয়েছে)
+   [EASY EDIT 2] SHADOW FIGHT 2 STYLE BACKGROUNDS & BLACK GROUND IMAGES
+   ----------------------------------------------------------------------------
+   এখানে যতগুলো ইচ্ছা ব্যাকগ্রাউন্ডের ছবির নাম বসাতে পারবেন।
+   প্রতি ম্যাচ শুরুতে লিস্ট থেকে অটোমেটিক একটি ব্যাকগ্রাউন্ড ও পায়ের নিচের কালো মাটি দেখাবে!
+   groundImage খালি ('') রাখলে কোডে তৈরি একদম নিখুঁত কালো মাটি দেখাবে।
    ============================================================================ */
 const ARENA_CONFIG = {
-  // আপনি চাইলে নিজের Shadow Fight 2 স্টাইল ব্যাকগ্রাউন্ড ছবির নাম এখানে দিতে পারেন (যেমন: './sf2_bg.png')
-  // খালি রাখলে বিল্ট-ইন Shadow Fight 2 Moonlit Pagoda / Golden Dojo ব্যাকগ্রাউন্ড দেখাবে!
-  backgroundImages: ['./sf2_bg.png', './sf2_bg.jpg', './arena_bg.png', './arena_bg.jpg'],
-  backgroundTheme: 'moonlit', // 'moonlit' (ছবি ১ এর মতো) অথবা 'golden' (ছবি ২ এর মতো)
+  backgrounds: [
+    {
+      name: 'Golden Shadow Sanctum',
+      bgImage: './20261208_095220.jpg',
+      groundImage: '' // যেমন: './black_ground_1.png'
+    }
+    // নিচের মতো কমা (,) দিয়ে আরও নতুন নতুন ব্যাকগ্রাউন্ড যোগ করুন:
+    // ,{
+    //   name: 'Moonlit Dojo Night',
+    //   bgImage: './bg_moonlit.png',
+    //   groundImage: './black_ground_2.png'
+    // }
+    // ,{
+    //   name: 'Crimson Bamboo Woods',
+    //   bgImage: './bg_crimson.png',
+    //   groundImage: ''
+    // }
+  ],
+  defaultGroundImage: '', // সব ব্যাকগ্রাউন্ডের জন্য কমন কালো মাটির ছবি বসাতে চাইলে এখানে লিখুন
   katanaFile: './katana_with_dragon.glb'
 };
 
@@ -2204,34 +2205,33 @@ const ARENA_MISSIONS = [
 
 /* ============================================================================
    [EASY EDIT 4B] FREE FIRE STYLE LOBBY ENTRY ANIMATION FILES
+   (Fireball.fbx মূল গেমের Power-Up এ নেওয়া হয়েছে)
    ============================================================================ */
 const LOBBY_ANIM_FILES = {
   lobby_walk:    './Swagger Walk.fbx',
-  lobby_action1: './Fireball.fbx',
+  lobby_action1: '',
   lobby_action2: './Front Twist Flip.fbx',
   lobby_idle:    './Ninja Idle.fbx'
 };
 
 /* ============================================================================
    [EASY EDIT 4] ANIMATION FILES (.fbx অথবা .glb ফাইল)
-   Ninja Idle.fbx মূল গেমের idle হিসেবেও ব্যবহৃত হবে, এবং Front Twist Flip.fbx
-   পাওয়ার-আপ (Power-Up) ব্যবহার করলে চলবে + লবি ও মূল গেমে থাকবে।
    ============================================================================ */
 const ANIM_CANDIDATES = {
-  idle:         ['./Ninja Idle.fbx', './animations/Ninja Idle.fbx', './Idle.fbx', './idle.fbx', './animations/Idle.fbx'],
-  powerup_flip: ['./Front Twist Flip.fbx', './animations/Front Twist Flip.fbx'],
-  walk_f:       ['./walk_f.fbx', './animations/walk_f.fbx'],
-  walk_b:       ['./walk_b.fbx', './animations/walk_b.fbx'],
-  jump:         ['./jump.fbx', './animations/jump.fbx'],
-  crouch:       ['./crouch.fbx', './Crouch.fbx', './animations/crouch.fbx'],
-  punch:        ['./punch.fbx', './animations/punch.fbx'],
-  kick:         ['./kick.fbx', './animations/kick.fbx'],
-  slash:        ['./slash.fbx', './animations/slash.fbx'],
-  block:        ['./block.fbx', './animations/block.fbx'],
-  hit:          ['./hit.fbx', './Hit.fbx', './animations/hit.fbx'],
-  katana_hit:   ['./Flying Back Death.fbx', './animations/Flying Back Death.fbx'],
-  knockdown:    ['./Two Handed Sword Death.fbx', './animations/Two Handed Sword Death.fbx', './knockdown.fbx', './Knockdown.fbx', './animations/knockdown.fbx'],
-  victory:      [
+  idle:       ['./Ninja Idle.fbx', './Idle.fbx', './idle.fbx', './animations/Idle.fbx'],
+  walk_f:     ['./walk_f.fbx', './animations/walk_f.fbx'],
+  walk_b:     ['./walk_b.fbx', './animations/walk_b.fbx'],
+  jump:       ['./jump.fbx', './animations/jump.fbx'],
+  crouch:     ['./crouch.fbx', './Crouch.fbx', './animations/crouch.fbx'],
+  punch:      ['./punch.fbx', './animations/punch.fbx'],
+  kick:       ['./kick.fbx', './animations/kick.fbx'],
+  slash:      ['./slash.fbx', './animations/slash.fbx'],
+  fireball:   ['./Fireball.fbx', './animations/Fireball.fbx'],
+  block:      ['./block.fbx', './animations/block.fbx'],
+  hit:        ['./hit.fbx', './Hit.fbx', './animations/hit.fbx'],
+  katana_hit: ['./Flying Back Death.fbx', './animations/Flying Back Death.fbx'],
+  knockdown:  ['./Two Handed Sword Death.fbx', './animations/Two Handed Sword Death.fbx', './knockdown.fbx', './Knockdown.fbx', './animations/knockdown.fbx'],
+  victory:    [
     './Golf Putt Victory.fbx',
     './animations/Golf Putt Victory.fbx',
     './Golf pott Victory.fbx',
@@ -2321,7 +2321,7 @@ const ACTION_BUTTON_IMAGES = {
 };
 
 /* ============================================================================
-   [EASY EDIT 10] HOME MENU CARD IMAGES (হোম পেজের BATTLE MODE, HEROES, STORE কার্ডের ছবি)
+   [EASY EDIT 10] HOME MENU CARD IMAGES
    ============================================================================ */
 const HOME_MENU_CARD_IMAGES = {
   battleMode: '20261207_071128.png',
@@ -2366,7 +2366,7 @@ const ONE_SHOT_ANIMS = new Set([
   'hit', 'katana_hit', 'stagger', 'stand_up', 'block_hit', 'parry',
   'punch', 'punch_2', 'punch_3', 'crouch_punch', 'air_punch',
   'kick', 'kick_2', 'kick_3', 'crouch_kick', 'air_kick',
-  'slash', 'slash_2', 'air_slash', 'powerup_flip',
+  'slash', 'slash_2', 'air_slash', 'fireball',
   'dodge_b', 'intro', 'knockdown', 'victory', 'jump', 'crouch',
   'lobby_action1', 'lobby_action2'
 ]);
@@ -2384,7 +2384,7 @@ const ANIM_FALLBACKS = {
   air_kick: 'kick',
   slash_2: 'slash',
   air_slash: 'slash',
-  powerup_flip: 'slash_2',
+  fireball: 'slash_2',
   katana_hit: 'hit',
   stagger: 'hit',
   block_hit: 'block',
@@ -2596,12 +2596,8 @@ const STATE = {
   difficulty: 'normal',
   bgmEnabled: true,
   sfxEnabled: true,
-  bgmVolume: 30,
-  sfxVolume: 75,
-  voiceVolume: 90,
-  ambientParticles: true,
-  showDamageNumbers: true,
-  showHitEffects: true,
+  bgmVolume: 35,
+  sfxVolume: 90,
   paused: false,
   matchOver: false,
   round: 1,
@@ -2615,7 +2611,8 @@ const STATE = {
   roundWinnerIdx: 0,
   sessionId: 0,
   gtaLoadingActive: true,
-  splashActive: false
+  splashActive: false,
+  activeBgIdx: 0
 };
 
 const yieldFrame = () => new Promise((r) => setTimeout(r, 16));
@@ -2893,37 +2890,44 @@ class SoundManager {
     }
   }
 
-  syncVolumes() {
+  applyVolumes() {
+    const bgmVol = STATE.bgmEnabled ? Math.max(0, Math.min(1, STATE.bgmVolume / 100)) : 0;
+    const sfxVol = STATE.sfxEnabled ? Math.max(0, Math.min(1, STATE.sfxVolume / 100)) : 0;
     if (this.bgmAudio) {
-      this.bgmAudio.volume = STATE.bgmEnabled ? Math.max(0, Math.min(1, STATE.bgmVolume / 100)) : 0;
+      this.bgmAudio.volume = bgmVol;
+      if (bgmVol <= 0 && this.bgmPlaying) {
+        this.stopBGM();
+      } else if (bgmVol > 0 && !this.bgmPlaying && !STATE.gtaLoadingActive && !STATE.splashActive && (STATE.screen === 'menu' || STATE.matchOver)) {
+        this.startBGM();
+      }
     }
-    const vVol = Math.max(0, Math.min(1, STATE.voiceVolume / 100));
     for (const audio of Object.values(this.announcements)) {
-      if (audio) audio.volume = vVol;
+      if (audio) audio.volume = sfxVol;
     }
   }
 
   async initAnnouncements() {
     const map = SPLASH_AND_ANNOUNCEMENT_CONFIG.announcements || {};
+    const sfxVol = STATE.sfxEnabled ? Math.max(0, Math.min(1, STATE.sfxVolume / 100)) : 0;
     for (const [key, url] of Object.entries(map)) {
       if (!url || this.announcements[key]) continue;
       try {
         const resolved = await getOfflineMediaSrc(url);
         const audio = new Audio(resolved);
         audio.preload = 'auto';
-        audio.volume = Math.max(0, Math.min(1, STATE.voiceVolume / 100));
+        audio.volume = sfxVol;
         this.announcements[key] = audio;
       } catch (_) {}
     }
   }
 
   playAnnouncement(key) {
-    if (!STATE.sfxEnabled || STATE.voiceVolume <= 0) return;
+    if (!STATE.sfxEnabled || STATE.sfxVolume <= 0) return;
     if (key === 'welcome' && !STATE.splashActive) return;
     const audio = this.announcements[key];
     if (!audio) return;
     try {
-      audio.volume = Math.max(0, Math.min(1, STATE.voiceVolume / 100));
+      audio.volume = Math.max(0, Math.min(1, STATE.sfxVolume / 100));
       audio.currentTime = 0;
       const p = audio.play();
       if (p && typeof p.catch === 'function') {
@@ -2975,7 +2979,7 @@ class SoundManager {
           const resolved = await getOfflineMediaSrc(url);
           const audio = new Audio(resolved);
           audio.loop = true;
-          audio.volume = Math.max(0, Math.min(1, STATE.bgmVolume / 100));
+          audio.volume = STATE.bgmEnabled ? Math.max(0, Math.min(1, STATE.bgmVolume / 100)) : 0;
           audio.preload = 'auto';
           this.bgmAudio = audio;
           this.bgmReady = true;
@@ -3005,7 +3009,7 @@ class SoundManager {
     if (STATE.gtaLoadingActive || STATE.splashActive) return;
     this.initCtx();
     if (!STATE.bgmEnabled || STATE.bgmVolume <= 0 || !this.bgmAudio) return;
-    this.syncVolumes();
+    this.bgmAudio.volume = Math.max(0, Math.min(1, STATE.bgmVolume / 100));
     if (!this.bgmPlaying) {
       this.bgmAudio.play().then(() => { this.bgmPlaying = true; }).catch(() => {});
     }
@@ -3022,7 +3026,7 @@ class SoundManager {
     if (!STATE.sfxEnabled || STATE.sfxVolume <= 0) return;
     this.initCtx();
     if (!this.ctx) return;
-    const vol = Math.max(0.05, Math.min(1, STATE.sfxVolume / 100));
+    const vol = Math.max(0.01, Math.min(1, STATE.sfxVolume / 100));
     if (this.decoded[type]) {
       const src = this.ctx.createBufferSource();
       const gain = this.ctx.createGain();
@@ -3034,7 +3038,7 @@ class SoundManager {
     } else this.playSynth(type, vol);
   }
 
-  playSynth(type, vol = 0.75) {
+  playSynth(type, vol = 0.9) {
     try {
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
@@ -3136,6 +3140,11 @@ async function cacheAllImagesAndIcons() {
       if (await cacheUrlSilently(ic)) break;
     }
   }
+  for (const b of (ARENA_CONFIG.backgrounds || [])) {
+    if (b.bgImage) await cacheUrlSilently(b.bgImage);
+    if (b.groundImage) await cacheUrlSilently(b.groundImage);
+  }
+  if (ARENA_CONFIG.defaultGroundImage) await cacheUrlSilently(ARENA_CONFIG.defaultGroundImage);
   for (const s of (GTA_LOADING_CONFIG.slides || [])) {
     if (s.image) await cacheUrlSilently(s.image);
   }
@@ -3215,7 +3224,7 @@ async function startBootSequence() {
   }, GTA_LOADING_CONFIG.slideIntervalMs || 2000);
 
   const bootStart = performance.now();
-  setGtaProgress(3, 'Starting Shadow Dojo');
+  setGtaProgress(3, 'Starting Shadow Arena');
 
   await streamAllAssets((pct, label) => setGtaProgress(pct, label));
 
@@ -3240,7 +3249,7 @@ async function startBootSequence() {
 }
 
 /* ============================================================
-   6. THREE.JS SCENE & SHADOW FIGHT 2 BACKDROP + SILHOUETTE FLOOR
+   6. THREE.JS SCENE — SHADOW FIGHT 2 STYLE 2D BACKDROP & BLACK GROUND
    ============================================================ */
 const canvas = document.getElementById('game-canvas');
 let renderer;
@@ -3262,11 +3271,8 @@ try {
 }
 
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.type = THREE.BasicShadowMap;
-if (!IS_MOBILE && !STATE.lowEndMode) {
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-}
+renderer.shadowMap.enabled = false;
+renderer.toneMapping = THREE.NoToneMapping;
 
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
@@ -3277,215 +3283,133 @@ canvas.addEventListener('webglcontextrestored', () => {
 }, false);
 
 const scene = new THREE.Scene();
-// No scene.fog so pure black Shadow Fight 2 silhouettes never get greyed out!
+
+function createShadowFallbackSkyTex() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(256, 210, 20, 256, 230, 340);
+  g.addColorStop(0, '#ffe89c');
+  g.addColorStop(0.35, '#d98c2b');
+  g.addColorStop(0.75, '#4b2a10');
+  g.addColorStop(1, '#120a04');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+scene.background = createShadowFallbackSkyTex();
 scene.fog = null;
 
 const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.25, 130);
 camera.position.set(0, 2.0, 7.2);
 
-const hemiLight = new THREE.HemisphereLight(0xffffff, 0x222633, 1.4);
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0xffeed8, 1.5);
 scene.add(hemiLight);
 
-const mainDirLight = new THREE.DirectionalLight(0xfff6e5, 1.5);
-mainDirLight.position.set(-4, 14, 9);
-mainDirLight.castShadow = false;
-scene.add(mainDirLight);
+const shadowArenaGroup = new THREE.Group();
+scene.add(shadowArenaGroup);
 
-const shadowTex = (() => {
-  const c = document.createElement('canvas');
-  c.width = 64; c.height = 64;
-  const ctx = c.getContext('2d');
-  const grad = ctx.createRadialGradient(32, 32, 4, 32, 32, 30);
-  grad.addColorStop(0, 'rgba(0,0,0,0.85)');
-  grad.addColorStop(0.55, 'rgba(0,0,0,0.45)');
-  grad.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(c);
-})();
+// Pitch-Black Ground Plane & Vertical Silhouette Skirt (Shadow Fight 2 Floor)
+const blackFloorMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+const blackFloorPlane = new THREE.Mesh(new THREE.PlaneGeometry(80, 44), blackFloorMat);
+blackFloorPlane.rotation.x = -Math.PI / 2;
+blackFloorPlane.position.set(0, -0.015, 0);
+shadowArenaGroup.add(blackFloorPlane);
 
-const sf2ArenaGroup = new THREE.Group();
-scene.add(sf2ArenaGroup);
+// Front vertical black silhouette skirt below y=0 so camera tilts never reveal background under the feet
+const blackFloorSkirt = new THREE.Mesh(new THREE.PlaneGeometry(80, 12), blackFloorMat);
+blackFloorSkirt.position.set(0, -6.01, -0.2);
+shadowArenaGroup.add(blackFloorSkirt);
 
-/* ---- SHADOW FIGHT 2 STYLE PROCEDURAL BACKGROUND ART (MATCHING SCREENSHOTS 1 & 2) ---- */
-function buildSF2BackdropTexture(theme = 'moonlit') {
-  const w = 1280, h = 720;
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const ctx = c.getContext('2d');
+// Optional User-Provided Black Ground Image Strip along floor line
+let groundImgPlane = null;
+const arenaTexCache = {};
 
-  if (theme === 'golden') {
-    // Golden Shadow Dojo / Titan Atmosphere (Screenshot 2 inspired)
-    const skyGrad = ctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.45, w * 0.68);
-    skyGrad.addColorStop(0, '#fff2ba');
-    skyGrad.addColorStop(0.28, '#e3a83b');
-    skyGrad.addColorStop(0.65, '#8c5a18');
-    skyGrad.addColorStop(1, '#291a08');
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, w, h);
+async function loadTextureAsync(url) {
+  if (!url) return null;
+  if (arenaTexCache[url]) return arenaTexCache[url];
+  const resolved = await getOfflineMediaSrc(url);
+  return new Promise((resolve) => {
+    texLoader.load(
+      resolved,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        downscaleTextureIfNeeded(tex, IS_MOBILE ? 1024 : 1920, true);
+        arenaTexCache[url] = tex;
+        resolve(tex);
+      },
+      undefined,
+      () => resolve(null)
+    );
+  });
+}
 
-    // Subtle organic beams & mist pillars
-    ctx.fillStyle = 'rgba(20, 12, 4, 0.35)';
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      const bx = i < 3 ? (i * 110) : (w - (5 - i) * 110);
-      ctx.moveTo(bx - 50, h);
-      ctx.quadraticCurveTo(bx + (i < 3 ? 80 : -80), h * 0.45, bx + (i < 3 ? 20 : -20), 0);
-      ctx.lineTo(bx + (i < 3 ? 90 : -90), 0);
-      ctx.quadraticCurveTo(bx + (i < 3 ? 130 : -130), h * 0.5, bx + 60, h);
-      ctx.closePath();
-      ctx.fill();
-    }
+async function applyShadowGroundImage(groundImgUrl) {
+  if (groundImgPlane) {
+    shadowArenaGroup.remove(groundImgPlane);
+    if (groundImgPlane.geometry) groundImgPlane.geometry.dispose();
+    if (groundImgPlane.material) groundImgPlane.material.dispose();
+    groundImgPlane = null;
+  }
+  const url = groundImgUrl || ARENA_CONFIG.defaultGroundImage || '';
+  if (!url) return;
 
-    // Glowing floating embers
-    for (let i = 0; i < 35; i++) {
-      ctx.fillStyle = 'rgba(255, 240, 170, 0.45)';
-      ctx.beginPath();
-      ctx.arc((i * 197) % w, (i * 131) % (h * 0.85), 1.5 + (i % 3), 0, Math.PI * 2);
-      ctx.fill();
+  const tex = await loadTextureAsync(url);
+  if (!tex || !tex.image) return;
+
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color: 0x000000,
+    transparent: true,
+    alphaTest: 0.08,
+    side: THREE.DoubleSide
+  });
+  // Wide ground silhouette overlay placed right at the feet line (y = 0 downwards)
+  const stripH = 3.2;
+  const stripW = 36;
+  const geo = new THREE.PlaneGeometry(stripW, stripH);
+  groundImgPlane = new THREE.Mesh(geo, mat);
+  groundImgPlane.position.set(0, -stripH * 0.5 + 0.16, 0.05);
+  shadowArenaGroup.add(groundImgPlane);
+}
+
+async function applyShadowArenaBackground(pickRandomIfMultiple = false) {
+  const list = Array.isArray(ARENA_CONFIG.backgrounds) ? ARENA_CONFIG.backgrounds : [];
+  if (list.length === 0) {
+    scene.background = createShadowFallbackSkyTex();
+    await applyShadowGroundImage('');
+    return;
+  }
+
+  let idx = STATE.activeBgIdx || 0;
+  if (pickRandomIfMultiple && list.length > 1) {
+    let nextIdx = Math.floor(Math.random() * list.length);
+    if (nextIdx === idx) nextIdx = (idx + 1) % list.length;
+    idx = nextIdx;
+  }
+  if (idx >= list.length) idx = 0;
+  STATE.activeBgIdx = idx;
+
+  const entry = list[idx];
+  if (entry && entry.bgImage) {
+    const tex = await loadTextureAsync(entry.bgImage);
+    if (tex && tex.image) {
+      scene.background = tex;
+    } else {
+      scene.background = createShadowFallbackSkyTex();
     }
   } else {
-    // Moonlit Misty Pagoda Dojo (Screenshot 1 inspired)
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, '#10272c');
-    skyGrad.addColorStop(0.42, '#224a4f');
-    skyGrad.addColorStop(0.78, '#467473');
-    skyGrad.addColorStop(1, '#122225');
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Giant Luminous Full Moon
-    const moonX = w * 0.5, moonY = h * 0.42, moonR = h * 0.42;
-    const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.65, moonX, moonY, moonR * 1.45);
-    moonGlow.addColorStop(0, 'rgba(220, 248, 238, 0.96)');
-    moonGlow.addColorStop(0.55, 'rgba(185, 232, 222, 0.45)');
-    moonGlow.addColorStop(1, 'rgba(70, 116, 115, 0)');
-    ctx.fillStyle = moonGlow;
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, moonR * 1.45, 0, Math.PI * 2);
-    ctx.fill();
-
-    const moonDisk = ctx.createRadialGradient(moonX - 30, moonY - 30, 20, moonX, moonY, moonR);
-    moonDisk.addColorStop(0, '#eefcf8');
-    moonDisk.addColorStop(0.75, '#cde8e2');
-    moonDisk.addColorStop(1, '#a9d3cb');
-    ctx.fillStyle = moonDisk;
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Soft clouds crossing the moon
-    ctx.fillStyle = 'rgba(23, 52, 56, 0.34)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.25, h * 0.20, 260, 24, 0, 0, Math.PI * 2);
-    ctx.ellipse(w * 0.72, h * 0.16, 300, 26, 0, 0, Math.PI * 2);
-    ctx.ellipse(w * 0.54, h * 0.28, 210, 16, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Helper to draw Shadow Fight 2 style Pagoda Rooftops
-    const drawPagoda = (cx, baseY, scale, color, levels = 3, litWindows = false) => {
-      ctx.save();
-      ctx.translate(cx, baseY);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = color;
-
-      // Base body
-      ctx.fillRect(-54, -85, 108, 95);
-
-      for (let lv = 0; lv < levels; lv++) {
-        const yOff = -85 - lv * 46;
-        const halfW = 74 - lv * 14;
-        // Tier walls
-        ctx.fillRect(-halfW * 0.65, yOff - 36, halfW * 1.3, 38);
-        // Curved upturned pagoda eaves
-        ctx.beginPath();
-        ctx.moveTo(-halfW - 18, yOff + 4);
-        ctx.quadraticCurveTo(-halfW * 0.45, yOff - 10, 0, yOff - 32);
-        ctx.quadraticCurveTo(halfW * 0.45, yOff - 10, halfW + 18, yOff + 4);
-        ctx.quadraticCurveTo(0, yOff - 6, -halfW - 18, yOff + 4);
-        ctx.closePath();
-        ctx.fill();
-      }
-      // Spire
-      const topY = -85 - levels * 46 - 18;
-      ctx.fillRect(-3, topY - 26, 6, 32);
-
-      // Warm lit paper windows on foreground side buildings
-      if (litWindows) {
-        const winGrad = ctx.createLinearGradient(0, -68, 0, -24);
-        winGrad.addColorStop(0, '#ffd47a');
-        winGrad.addColorStop(1, '#e87a24');
-        ctx.fillStyle = winGrad;
-        for (let wx = -38; wx <= 20; wx += 26) {
-          ctx.fillRect(wx, -64, 16, 36);
-        }
-        ctx.fillStyle = color;
-        for (let wx = -38; wx <= 20; wx += 26) {
-          ctx.fillRect(wx + 7, -64, 2, 36);
-          ctx.fillRect(wx, -47, 16, 2);
-        }
-      }
-      ctx.restore();
-    };
-
-    // Distant misty pagodas
-    drawPagoda(w * 0.30, h * 0.72, 0.75, 'rgba(42, 78, 79, 0.55)', 3, false);
-    drawPagoda(w * 0.50, h * 0.80, 0.62, 'rgba(46, 84, 84, 0.6)', 2, false);
-    drawPagoda(w * 0.69, h * 0.71, 0.82, 'rgba(38, 72, 74, 0.58)', 3, false);
-
-    // Midground silhouettes
-    drawPagoda(w * 0.14, h * 0.84, 1.15, 'rgba(20, 44, 48, 0.88)', 2, true);
-    drawPagoda(w * 0.86, h * 0.84, 1.22, 'rgba(18, 38, 42, 0.92)', 2, true);
-
-    // Atmospheric ground mist gradient
-    const mistGrad = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.92);
-    mistGrad.addColorStop(0, 'rgba(162, 214, 206, 0)');
-    mistGrad.addColorStop(0.55, 'rgba(155, 206, 198, 0.28)');
-    mistGrad.addColorStop(1, 'rgba(10, 18, 22, 0.85)');
-    ctx.fillStyle = mistGrad;
-    ctx.fillRect(0, h * 0.58, w, h * 0.34);
+    scene.background = createShadowFallbackSkyTex();
   }
 
-  // Bottom dark horizon silhouette band
-  ctx.fillStyle = '#050608';
-  ctx.fillRect(0, h * 0.86, w, h * 0.14);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  await applyShadowGroundImage(entry ? entry.groundImage : '');
 }
 
-function buildSF2GroundPlane() {
-  // Clean deep black Shadow Fight 2 ground plane (no 3D arena props/trees/houses!)
-  const floorMat = new THREE.MeshBasicMaterial({ color: 0x050608 });
-  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(70, 34), floorMat);
-  floorMesh.rotation.x = -Math.PI / 2;
-  floorMesh.position.set(0, -0.02, 0);
-  sf2ArenaGroup.add(floorMesh);
-  freezeStaticTransforms(floorMesh);
-
-  // Subtle rim edge along the horizon line so black characters separate cleanly from floor
-  const rimMat = new THREE.MeshBasicMaterial({ color: 0x162428, transparent: true, opacity: 0.45 });
-  const rimStrip = new THREE.Mesh(new THREE.PlaneGeometry(36, 0.08), rimMat);
-  rimStrip.rotation.x = -Math.PI / 2;
-  rimStrip.position.set(0, -0.01, -0.9);
-  sf2ArenaGroup.add(rimStrip);
-  freezeStaticTransforms(rimStrip);
-}
-
-let loadedBackdropTex = null;
-function initSF2Arena() {
-  if (!loadedBackdropTex) {
-    loadedBackdropTex = buildSF2BackdropTexture(ARENA_CONFIG.backgroundTheme || 'moonlit');
-    scene.background = loadedBackdropTex;
-  }
-  if (sf2ArenaGroup.children.length === 0) {
-    buildSF2GroundPlane();
-  }
-}
-
-const PETAL_COUNT = 32;
-let activePetals = 12;
+const PETAL_COUNT = 42;
+let activePetals = 14;
 const petalGeo = new THREE.BufferGeometry();
 const petalPos = new Float32Array(PETAL_COUNT * 3);
 for (let i = 0; i < PETAL_COUNT; i++) {
@@ -3494,7 +3418,7 @@ for (let i = 0; i < PETAL_COUNT; i++) {
   petalPos[i * 3 + 2] = (Math.random() - 0.5) * 9 - 1;
 }
 petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPos, 3));
-const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xcbeee8, size: 0.09, transparent: true, opacity: 0.48 }));
+const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffd27a, size: 0.09, transparent: true, opacity: 0.55 }));
 scene.add(petals);
 
 function applyQuality(q) {
@@ -3502,28 +3426,21 @@ function applyQuality(q) {
   const dpr = window.devicePixelRatio || 1;
   if (q === 'low') {
     renderer.setPixelRatio(IS_MOBILE ? 0.72 : 0.9);
-    renderer.shadowMap.enabled = false;
-    mainDirLight.castShadow = false;
-    activePetals = IS_MOBILE ? 8 : 12;
+    activePetals = IS_MOBILE ? 8 : 14;
   } else if (q === 'med') {
     renderer.setPixelRatio(IS_MOBILE ? Math.min(dpr, 0.88) : Math.min(dpr, 1.3));
-    renderer.shadowMap.enabled = false;
-    mainDirLight.castShadow = false;
-    activePetals = IS_MOBILE ? 14 : 22;
+    activePetals = IS_MOBILE ? 14 : 28;
   } else {
     renderer.setPixelRatio(Math.min(dpr, IS_MOBILE ? 1.15 : 1.75));
-    renderer.shadowMap.enabled = false;
-    mainDirLight.castShadow = false;
-    activePetals = IS_MOBILE ? 20 : PETAL_COUNT;
+    activePetals = IS_MOBILE ? 22 : PETAL_COUNT;
   }
-  petals.visible = STATE.ambientParticles;
   petalGeo.setDrawRange(0, activePetals);
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
 applyQuality(STATE.quality);
 
 /* ============================================================
-   7. SHADOW FIGHT 2 BLACK SILHOUETTE MATERIAL CONVERTER & ASSET LOADER
+   7. TEXTURE DOWNSCALER & PURE BLACK SILHOUETTE CONVERTER
    ============================================================ */
 const gltfLoader = new GLTFLoader();
 const fbxLoader = new FBXLoader();
@@ -3558,40 +3475,25 @@ function downscaleTextureIfNeeded(tex, maxDim, disableMipmaps = false) {
   tex.anisotropy = 1;
 }
 
-// Convert character & weapon materials to pure Shadow Fight 2 black silhouette (preserving alpha cutouts + hit flash!)
-function makeShadowSilhouetteMaterial(m, maxTexSize, isWeapon = false) {
-  if (!m) return m;
-  const hasAlpha = !!(m.transparent || (m.alphaTest && m.alphaTest > 0));
-  if (hasAlpha && m.map) downscaleTextureIfNeeded(m.map, maxTexSize, true);
-  if (m.alphaMap) downscaleTextureIfNeeded(m.alphaMap, maxTexSize, true);
-
-  // Dispose unused color/PBR maps to save RAM and keep silhouette crisp black
-  ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap', 'emissiveMap'].forEach((k) => {
-    if (m[k] && typeof m[k].dispose === 'function') { m[k].dispose(); m[k] = null; }
-  });
-  if (!hasAlpha && m.map && typeof m.map.dispose === 'function') {
-    m.map.dispose();
-    m.map = null;
-  }
-
-  const silhouette = new THREE.MeshLambertMaterial({
-    color: new THREE.Color(isWeapon ? 0x050508 : 0x000000),
-    emissive: new THREE.Color(0x000000),
-    map: hasAlpha ? (m.map || null) : null,
+function toShadowSilhouetteMaterial(m) {
+  if (!m) return new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+  const keepAlpha = !!(m.transparent && m.opacity < 0.99);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0x000000,
     alphaMap: m.alphaMap || null,
-    transparent: !!m.transparent,
+    transparent: keepAlpha,
     opacity: m.opacity !== undefined ? m.opacity : 1,
-    alphaTest: m.alphaTest || (hasAlpha ? 0.3 : 0),
-    vertexColors: false,
-    side: THREE.FrontSide
+    alphaTest: m.alphaTest || 0,
+    side: THREE.DoubleSide
   });
-  silhouette.userData.origEmissive = new THREE.Color(0x000000);
+  ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'displacementMap', 'emissiveMap'].forEach((k) => {
+    if (m[k] && typeof m[k].dispose === 'function') { m[k].dispose(); }
+  });
   if (typeof m.dispose === 'function') m.dispose();
-  return silhouette;
+  return mat;
 }
 
-function optimizeSceneMemory(root, isWeapon = false) {
-  const maxTex = (STATE.quality === 'low' || STATE.lowEndMode) ? 256 : 512;
+function applyShadowSilhouette(root) {
   root.traverse((child) => {
     if (child.isMesh) {
       child.castShadow = false;
@@ -3599,20 +3501,14 @@ function optimizeSceneMemory(root, isWeapon = false) {
       child.frustumCulled = false;
       if (child.material) {
         if (Array.isArray(child.material)) {
-          child.material = child.material.map((m) => makeShadowSilhouetteMaterial(m, maxTex, isWeapon));
+          child.material = child.material.map((m) => toShadowSilhouetteMaterial(m));
         } else {
-          child.material = makeShadowSilhouetteMaterial(child.material, maxTex, isWeapon);
+          child.material = toShadowSilhouetteMaterial(child.material);
         }
+      } else {
+        child.material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
       }
     }
-  });
-}
-
-function freezeStaticTransforms(obj) {
-  obj.updateMatrixWorld(true);
-  obj.traverse((c) => {
-    c.matrixAutoUpdate = false;
-    c.updateMatrix();
   });
 }
 
@@ -3636,8 +3532,7 @@ function pruneUnusedModels() {
           if (obj.material) {
             const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
             mats.forEach((m) => {
-              if (m.map) m.map.dispose();
-              if (m.emissiveMap) m.emissiveMap.dispose();
+              if (m.alphaMap) m.alphaMap.dispose();
               m.dispose();
             });
           }
@@ -3734,7 +3629,7 @@ async function loadModelWithDetails(f) {
     try {
       const parsed = await parseBufferToObject(buf);
       buf = null;
-      optimizeSceneMemory(parsed.scene, false);
+      applyShadowSilhouette(parsed.scene);
       let boneCount = 0;
       parsed.scene.traverse(o => { if (o.isBone || o.type === 'Bone') boneCount++; });
       return { root: parsed.scene, builtinAnims: parsed.animations, boneCount };
@@ -3749,7 +3644,7 @@ function is3DModelPath(url) {
   return /\.(glb|gltf|fbx)(\?.*)?$/i.test(String(url || '').trim());
 }
 
-async function loadCustomWeaponProp(url) {
+async function loadCustomWeaponModel(url) {
   if (!url || !is3DModelPath(url)) return null;
   let { buf } = await streamFetchWithCache(url);
   if (!buf) return null;
@@ -3757,22 +3652,9 @@ async function loadCustomWeaponProp(url) {
   try {
     const parsed = await parseBufferToObject(buf);
     buf = null;
-    optimizeSceneMemory(parsed.scene, true);
+    applyShadowSilhouette(parsed.scene);
     return parsed.scene;
   } catch (_) { return null; }
-}
-
-async function loadTextureAsync(url) {
-  if (!url) return null;
-  const resolved = await getOfflineMediaSrc(url);
-  return new Promise((resolve) => {
-    texLoader.load(
-      resolved,
-      (tex) => resolve(tex),
-      undefined,
-      () => resolve(null)
-    );
-  });
 }
 
 async function loadAnimWithDetails(name, candidates) {
@@ -3787,7 +3669,7 @@ async function loadAnimWithDetails(name, candidates) {
       const parsed = await parseBufferToObject(buf);
       buf = null;
       if (parsed && parsed.animations && parsed.animations.length > 0) {
-        return { clip: parsed.animations[0] };
+        return { clip: parsed.animations[0], url };
       }
     } catch (_) {}
   }
@@ -3900,7 +3782,7 @@ async function ensureShopKatanaLoaded(katanaCfg) {
   if (!katanaCfg) return assetCache.weapons.katana || null;
   const key = katanaCfg.file || WEAPON_CANDIDATES.katana[0];
   if (assetCache.weapons[key]) return assetCache.weapons[key];
-  const loaded = await loadCustomWeaponProp(key);
+  const loaded = await loadCustomWeaponModel(key);
   if (loaded) {
     assetCache.weapons[key] = loaded;
     if (!assetCache.weapons.katana) assetCache.weapons.katana = loaded;
@@ -3918,33 +3800,23 @@ async function streamAllAssets(onProgress) {
   };
 
   await sound.initBGM();
-  initSF2Arena();
 
   if (location.protocol === 'file:') {
+    await applyShadowArenaBackground(false);
     report(100, 'Ready');
-    isStreaming = false;
-    return;
+    isStreaming = false; return;
   }
 
-  report(12, 'Setting Shadow Dojo Backdrop');
-  for (const bgUrl of (ARENA_CONFIG.backgroundImages || [])) {
-    if (!bgUrl) continue;
-    const tex = await loadTextureAsync(bgUrl);
-    if (tex && tex.image) {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      downscaleTextureIfNeeded(tex, IS_MOBILE ? 1024 : 1920, true);
-      loadedBackdropTex = tex;
-      scene.background = tex;
-      break;
-    }
-  }
+  report(14, 'Preparing Shadow Arena');
+  await applyShadowArenaBackground(false);
+  await yieldFrame();
 
   let processedAnims = 0;
   const animEntries = Object.entries(ANIM_CANDIDATES);
   const totalAnims = Math.max(1, animEntries.length);
   for (let i = 0; i < animEntries.length; i += 2) {
     const batch = animEntries.slice(i, i + 2);
-    report(22 + (processedAnims / totalAnims) * 32, 'Preparing Combat Moves');
+    report(22 + (processedAnims / totalAnims) * 28, 'Preparing Combat Moves');
     await Promise.all(batch.map(async ([name, urls]) => {
       processedAnims++;
       if (assetCache.animations[name]) return;
@@ -3957,8 +3829,8 @@ async function streamAllAssets(onProgress) {
   }
 
   if (!assetCache.weapons.katana) {
-    report(56, 'Forging Dragon Katana');
-    const katRes = await loadCustomWeaponProp(WEAPON_CANDIDATES.katana[0]) || await loadCustomWeaponProp(WEAPON_CANDIDATES.katana[1]);
+    report(54, 'Forging Shadow Katana');
+    const katRes = await loadCustomWeaponModel(WEAPON_CANDIDATES.katana[0]) || await loadCustomWeaponModel(WEAPON_CANDIDATES.katana[1]);
     if (katRes) {
       assetCache.weapons.katana = katRes;
       assetCache.weapons[WEAPON_CANDIDATES.katana[0]] = katRes;
@@ -3973,7 +3845,7 @@ async function streamAllAssets(onProgress) {
 
   for (let idx = 0; idx < orderedFighters.length; idx++) {
     const f = orderedFighters[idx];
-    report(60 + (idx / Math.max(1, orderedFighters.length)) * 26, `Preparing Warrior`);
+    report(58 + (idx / Math.max(1, orderedFighters.length)) * 28, `Loading ${f.shortName}`);
     if (STATE.lowEndMode && orderedFighters.length > 5 && idx >= 2) {
       for (const url of f.candidates) {
         if (await cacheUrlSilently(url)) break;
@@ -4041,7 +3913,6 @@ for (let i = 0; i < 6; i++) {
 }
 
 function spawnStarburstImpact(x, y, primaryColor = 0xffe484, secondaryColor = 0xff3b1f) {
-  if (!STATE.showHitEffects) return;
   const slot = STAR_POOL.find(s => !s.active) || STAR_POOL[0];
   slot.active = true;
   slot.life = 0.36;
@@ -4077,7 +3948,6 @@ for (let i = 0; i < 4; i++) {
 }
 
 function spawnPowerAura(x, primaryHex = 0x00e5ff, secondaryHex = 0xffd700) {
-  if (!STATE.showHitEffects) return;
   const slot = AURA_POOL.find(a => !a.active) || AURA_POOL[0];
   slot.active = true;
   slot.life = 0.55;
@@ -4102,7 +3972,6 @@ for (let i = 0; i < 6; i++) {
 }
 
 function spawnDustRing(x, scaleStart = 0.7) {
-  if (!STATE.showHitEffects) return;
   let slot = DUST_POOL.find(d => !d.active) || DUST_POOL[0];
   slot.active = true;
   slot.life = 0.34;
@@ -4113,7 +3982,6 @@ function spawnDustRing(x, scaleStart = 0.7) {
 }
 
 function spawnHitSpark(x, y, colorHex, isHeavy = false) {
-  if (!STATE.showHitEffects) return;
   let slot = SPARK_POOL.find(s => !s.active) || SPARK_POOL[0];
   slot.active = true;
   slot.life = isHeavy ? 0.34 : 0.24;
@@ -4137,7 +4005,6 @@ function spawnHitSpark(x, y, colorHex, isHeavy = false) {
   }
 }
 
-/* ---- BLAZING FIREBALL PROJECTILES FOR POWER-UP 1 ---- */
 const PROJECTILE_POOL = [];
 function createFireballMesh() {
   const g = new THREE.Group();
@@ -4180,7 +4047,6 @@ for (let i = 0; i < 4; i++) {
   });
 }
 
-/* ---- CELESTIAL NOVA CRESCENT WAVE PROJECTILES FOR POWER-UP 2 ---- */
 const NOVA_POOL = [];
 function createNovaWaveMesh() {
   const g = new THREE.Group();
@@ -4242,8 +4108,7 @@ function clearAllProjectiles() {
 }
 
 function spawnFirePowerProjectile(owner, target) {
-  const slot = PROJECTILE_POOL.find(p => !p.active) ||
-  PROJECTILE_POOL[0];
+  const slot = PROJECTILE_POOL.find(p => !p.active) || PROJECTILE_POOL[0];
   slot.active = true;
   slot.owner = owner;
   slot.target = target;
@@ -4360,7 +4225,6 @@ for (let i = 0; i < 6; i++) {
 
 const _projVec = new THREE.Vector3();
 function spawnDmgPopup(worldX, worldY, text, color) {
-  if (!STATE.showDamageNumbers) return;
   _projVec.set(worldX, worldY, 0).project(camera);
   const sx = (_projVec.x * 0.5 + 0.5) * window.innerWidth;
   const sy = (-_projVec.y * 0.5 + 0.5) * window.innerHeight;
@@ -4378,37 +4242,36 @@ function spawnDmgPopup(worldX, worldY, text, color) {
 }
 
 /* ============================================================
-   9. FIGHTER CONTROLLER (SHADOW FIGHT 2 SILHOUETTE + FRONT TWIST FLIP POWER-UP + NINJA IDLE)
+   9. FIGHTER CONTROLLER (PURE BLACK SHADOW SILHOUETTES + FIREBALL POWER-UP)
    ============================================================ */
 function buildProceduralFighter(fighterCfg) {
   const root = new THREE.Group();
-  const blackMat = new THREE.MeshLambertMaterial({ color: 0x000000, emissive: 0x000000 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: fighterCfg.accent });
+  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
 
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.68, 0.3), blackMat); torso.position.y = 1.15; root.add(torso);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.68, 0.3), shadowMat); torso.position.y = 1.15; root.add(torso);
   const headGroup = new THREE.Group(); headGroup.position.set(0, 1.68, 0);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.32), blackMat);
-  const band = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.09, 0.35), blackMat); band.position.y = 0.08;
-  const eyes = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.045, 0.04), eyeMat); eyes.position.set(0, 0.01, 0.16);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.32), shadowMat);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.09, 0.35), shadowMat); band.position.y = 0.08;
+  const eyes = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.06, 0.04), shadowMat); eyes.position.set(0, 0.01, 0.16);
   headGroup.add(head, band, eyes); root.add(headGroup);
 
   const armL = new THREE.Group(); armL.position.set(-0.36, 1.42, 0);
-  const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), blackMat); armLMesh.position.y = -0.25;
+  const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), shadowMat); armLMesh.position.y = -0.25;
   armL.add(armLMesh); root.add(armL);
 
   const armR = new THREE.Group(); armR.position.set(0.36, 1.42, 0);
-  const armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), blackMat); armRMesh.position.y = -0.25;
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.95, 0.08), new THREE.MeshLambertMaterial({ color: 0x050508, emissive: 0x000000 }));
+  const armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), shadowMat); armRMesh.position.y = -0.25;
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.95, 0.08), shadowMat);
   blade.position.set(0, -0.52, 0.44); blade.rotation.x = Math.PI / 2.2;
   blade.visible = false;
   armR.add(armRMesh, blade); root.add(armR);
 
   const legL = new THREE.Group(); legL.position.set(-0.16, 0.8, 0);
-  const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.78, 0.2), blackMat); legLMesh.position.y = -0.39;
+  const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.78, 0.2), shadowMat); legLMesh.position.y = -0.39;
   legL.add(legLMesh); root.add(legL);
 
   const legR = new THREE.Group(); legR.position.set(0.16, 0.8, 0);
-  const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.78, 0.2), blackMat); legRMesh.position.y = -0.39;
+  const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.78, 0.2), shadowMat); legRMesh.position.y = -0.39;
   legR.add(legRMesh); root.add(legR);
 
   root.userData.rig = { torso, headGroup, armL, armR, legL, legR, blade };
@@ -4487,9 +4350,10 @@ class Fighter {
       if (child.isMesh && child.material) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
         for (const m of mats) {
-          if (m && m.emissive && !seen.has(m)) {
+          if (m && !seen.has(m)) {
             seen.add(m);
-            if (!m.userData.origEmissive) m.userData.origEmissive = new THREE.Color(0x000000);
+            if (m.color && !m.userData.origColor) m.userData.origColor = m.color.clone();
+            if (m.emissive && !m.userData.origEmissive) m.userData.origEmissive = m.emissive.clone();
             this._flashMats.push(m);
           }
         }
@@ -4509,6 +4373,7 @@ class Fighter {
       let clone;
       try { clone = SkeletonUtils.clone(cached.scene); } catch (_) { clone = cached.scene.clone(); }
       prepareLoadedModel(clone, 1.88);
+      applyShadowSilhouette(clone);
       this.baseModelY = clone.position.y;
       this.modelRoot = clone; this.isProcedural = false;
       this.builtinAnims = cached.builtinAnims || [];
@@ -4565,6 +4430,7 @@ class Fighter {
       const rig = this.modelRoot.userData.rig;
       if (!rig || !rig.armR) return;
       const katana = baseModel.clone();
+      applyShadowSilhouette(katana);
       const box = getAccurateMeshBox(katana);
       const sz = new THREE.Vector3(); box.getSize(sz);
       const rawLen = Math.max(sz.x, sz.y, sz.z, 0.1);
@@ -4589,6 +4455,7 @@ class Fighter {
     if (!handBone) return;
 
     const katana = baseModel.clone();
+    applyShadowSilhouette(katana);
     this.modelRoot.updateMatrixWorld(true);
     const box = getAccurateMeshBox(katana);
     const sz = new THREE.Vector3(); box.getSize(sz);
@@ -4666,7 +4533,7 @@ class Fighter {
     }
   }
 
-  /* ---- FREE FIRE STYLE LOBBY ENTRY SEQUENCE ---- */
+  /* ---- FREE FIRE STYLE LOBBY ENTRY SEQUENCE (Fireball moved to Power-Up) ---- */
   startLobbySequence() {
     if (!this.isShowcase) return;
     const hasWalk = !!this.actions.lobby_walk;
@@ -4769,19 +4636,19 @@ class Fighter {
   buildGroundAndHalo() {
     this.shadowBlob = new THREE.Mesh(
       new THREE.PlaneGeometry(1.45, 1.45),
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.72, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.4, depthWrite: false })
     );
     this.shadowBlob.rotation.x = -Math.PI / 2;
-    this.shadowBlob.position.y = 0.025;
+    this.shadowBlob.position.y = 0.015;
     this.group.add(this.shadowBlob);
 
-    const haloColor = this.isShowcase ? 0xffb800 : (this.isPlayer ? 0xffb800 : 0x00d4ff);
     this.floorHalo = new THREE.Mesh(
       new THREE.RingGeometry(0.56, 0.65, 24),
-      new THREE.MeshBasicMaterial({ color: haloColor, side: THREE.DoubleSide, transparent: true, opacity: this.isShowcase ? 0.55 : 0.35 })
+      new THREE.MeshBasicMaterial({ color: 0xffb800, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
     );
     this.floorHalo.rotation.x = -Math.PI / 2;
-    this.floorHalo.position.y = 0.028;
+    this.floorHalo.position.y = 0.018;
+    this.floorHalo.visible = this.isShowcase;
     this.group.add(this.floorHalo);
   }
 
@@ -4818,16 +4685,25 @@ class Fighter {
     for (let i = 0; i < this._flashMats.length; i++) {
       const m = this._flashMats[i];
       if (active) {
-        m.emissive.setHex(flashHex);
-        if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.4;
+        if (m.emissive) {
+          m.emissive.setHex(flashHex);
+          if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.4;
+        }
+        if (m.color) m.color.setHex(flashHex);
       } else {
-        m.emissive.setHex(0x000000);
-        if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.0;
+        if (m.emissive && m.userData.origEmissive) {
+          m.emissive.copy(m.userData.origEmissive);
+          if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.0;
+        }
+        if (m.color) {
+          if (m.userData.origColor) m.color.copy(m.userData.origColor);
+          else m.color.setHex(0x000000);
+        }
       }
     }
   }
 
-  /* ---- POWER-UP 1: PLAYS Front Twist Flip.fbx (powerup_flip) WHEN USED ---- */
+  /* ---- FIRE POWER-UP USING Fireball.fbx ANIMATION ---- */
   triggerPowerUp(opponent) {
     if (this.hp <= 0 || STATE.roundFreeze > 0) return;
     if (this.powerupCharges <= 0 || this.powerupCooldown > 0) return;
@@ -4842,17 +4718,13 @@ class Fighter {
     this.queuedAction = null;
     this.attackApplied = true;
 
-    const flipDur = this.actions.powerup_flip
-      ? Math.min(0.88, Math.max(0.55, this.getClipDuration('powerup_flip', 0.72)))
-      : 0.48;
-    const rawDur = this.actions.powerup_flip ? this.getClipDuration('powerup_flip', 0.72) : 0.48;
-    const speedScale = this.actions.powerup_flip ? Math.max(1.0, rawDur / flipDur) : 1.45;
-    this.stateTimer = flipDur;
+    const castKey = this.actions.fireball ? 'fireball' : (this.actions.slash_2 ? 'slash_2' : (this.actions.punch_3 ? 'punch_3' : 'slash'));
+    const rawDur = this.getClipDuration(castKey, 0.9);
+    const targetDur = THREE.MathUtils.clamp(rawDur, 0.55, 1.12);
+    const speedMul = Math.max(1.0, rawDur / targetDur);
+    this.stateTimer = targetDur;
 
-    const castKey = this.actions.powerup_flip
-      ? 'powerup_flip'
-      : (this.actions.slash_2 ? 'slash_2' : (this.actions.punch_3 ? 'punch_3' : 'slash'));
-    this.playAnim(castKey, speedScale);
+    this.playAnim(castKey, speedMul);
     sound.play('fire');
     shakeCamera(0.16);
     spawnPowerAura(this.group.position.x, 0xff5500, 0xffb800);
@@ -4864,7 +4736,7 @@ class Fighter {
     }
   }
 
-  /* ---- POWER-UP 2: CELESTIAL NOVA (PLAYS Front Twist Flip.fbx + PERFECT HIT!) ---- */
+  /* ---- POWER-UP 2: CELESTIAL NOVA ---- */
   triggerPowerUp2(opponent) {
     if (this.hp <= 0 || STATE.roundFreeze > 0) return;
     if (this.powerup2Charges <= 0 || this.powerup2Cooldown > 0) return;
@@ -4878,23 +4750,15 @@ class Fighter {
     this.blocking = false;
     this.queuedAction = null;
     this.attackApplied = true;
+    this.stateTimer = 0.62;
 
-    const flipDur = this.actions.powerup_flip
-      ? Math.min(0.92, Math.max(0.60, this.getClipDuration('powerup_flip', 0.75)))
-      : 0.62;
-    const rawDur = this.actions.powerup_flip ? this.getClipDuration('powerup_flip', 0.75) : 0.62;
-    const speedScale = this.actions.powerup_flip ? Math.max(1.0, rawDur / flipDur) : 1.32;
-    this.stateTimer = flipDur;
-
-    if (this.onGround && !this.actions.powerup_flip) {
+    if (this.onGround) {
       this.vy = 4.1;
       this.onGround = false;
     }
 
-    const novaAnim = this.actions.powerup_flip
-      ? 'powerup_flip'
-      : (this.actions.air_slash ? 'air_slash' : (this.actions.slash_2 ? 'slash_2' : 'slash'));
-    this.playAnim(novaAnim, speedScale);
+    const novaAnim = this.actions.air_slash ? 'air_slash' : (this.actions.slash_2 ? 'slash_2' : (this.actions.kick_3 ? 'kick_3' : 'slash'));
+    this.playAnim(novaAnim, 1.32);
     sound.play('nova');
     sound.play('sword');
     shakeCamera(0.22);
@@ -5317,13 +5181,13 @@ class Fighter {
 
     const jumpH = Math.max(0, this.group.position.y);
     const isFallingOnFloor = this.state === 'knockdown' || this.state === 'stand_up' || (this.state === 'hit' && this.hitAnimType === 'katana_hit');
-    this.shadowBlob.position.y = 0.025 - jumpH;
+    this.shadowBlob.position.y = 0.015 - jumpH;
     this.shadowBlob.scale.setScalar(isFallingOnFloor ? 1.35 : Math.max(0.45, 1.0 - jumpH * 0.2));
-    this.shadowBlob.material.opacity = Math.max(0.22, 0.72 - jumpH * 0.18);
-    this.floorHalo.position.y = 0.028 - jumpH;
-    this.floorHalo.visible = !isFallingOnFloor;
+    this.shadowBlob.material.opacity = Math.max(0.18, 0.4 - jumpH * 0.12);
+    this.floorHalo.position.y = 0.018 - jumpH;
+    this.floorHalo.visible = this.isShowcase && !isFallingOnFloor;
 
-    const drawKatana = (this.state === 'slash');
+    const drawKatana = (this.state === 'slash' || this.state === 'powerup2');
     if (this.katanaAttached) this.katanaAttached.visible = drawKatana;
     if (this.isProcedural && this.modelRoot.userData.rig && this.modelRoot.userData.rig.blade) {
       this.modelRoot.userData.rig.blade.visible = drawKatana && !this.katanaAttached;
@@ -5422,11 +5286,7 @@ class Fighter {
       r.legL.rotation.x = s; r.legR.rotation.x = -s; r.armL.rotation.x = -s * 0.6; r.armR.rotation.x = s * 0.4;
     } else if (this.state === 'punch') { r.armL.rotation.x = -1.5; r.torso.rotation.y = -0.35; }
     else if (this.state === 'kick') { r.legR.rotation.x = -1.45; r.torso.rotation.x = -0.25; }
-    else if (this.state === 'slash') { r.armR.rotation.x = -1.7 + Math.sin(t * 22) * 0.6; r.torso.rotation.x = 0.2; }
-    else if (this.state === 'powerup' || this.state === 'powerup2') {
-      this.modelRoot.rotation.x = t * 14;
-      this.modelRoot.position.y = 0.6;
-    }
+    else if (this.state === 'slash' || this.state === 'powerup' || this.state === 'powerup2') { r.armR.rotation.x = -1.7 + Math.sin(t * 22) * 0.6; r.torso.rotation.x = 0.2; }
     else if (this.state === 'block' || this.state === 'block_hit' || this.state === 'parry') { r.armL.rotation.x = -1.1; r.armR.rotation.x = -1.1; }
     else if (this.state === 'hit') {
       if (this.hitAnimType === 'katana_hit') { this.modelRoot.rotation.x = -Math.PI / 2.2; this.modelRoot.position.y = 0.22; }
@@ -5632,7 +5492,6 @@ function grantReward(type, amount) {
   savePlayerData();
 }
 
-/* ---- WATCH AD MODAL (ONLY ON CLICK, MIN 15s, EXACT atOptions) ---- */
 let adCountdownTimer = null;
 function openWatchAdModal(onCompletedCallback = null) {
   ensureDailyWeeklyFresh();
@@ -6078,7 +5937,7 @@ function renderMorePage(body) {
 
   const foot = document.createElement('div');
   foot.style.cssText = 'text-align:center;font-size:11px;color:#94a3b8;margin-top:14px;';
-  foot.textContent = 'War Legend Arena v12.0 • Fighting for Glory';
+  foot.textContent = 'War Legend Arena v11.5 • Shadow Combat Edition';
   body.append(grid, foot);
 }
 
@@ -6294,16 +6153,16 @@ function renderAboutPage(body) {
   wrap.className = 'panel-card';
   wrap.style.cssText = 'max-width:780px;margin:0 auto;line-height:1.6;font-size:12.5px;color:#cbd5e1;';
   wrap.innerHTML = `
-    <h3 style="color:var(--gold);font-size:18px;margin-bottom:6px;">War Legend Arena (v12.0)</h3>
-    <p style="margin-bottom:8px;">Built with Three.js WebGL 3D Engine for smooth Landscape Shadow-Dojo combat on both Mobile and PC browsers, with full Offline Support.</p>
-    <p style="margin-bottom:8px;">Features 3-Round Dojo Combat, Blazing Fire &amp; Celestial Nova Perfect-Hit Power-Ups, Timed Guard Parries, Dragon Katana Slash Combos, Arena Unlock Missions, Daily/Weekly Missions, Achievements, and a Katana Armory Shop.</p>
+    <h3 style="color:var(--gold);font-size:18px;margin-bottom:6px;">War Legend Arena (v11.5)</h3>
+    <p style="margin-bottom:8px;">Built with Three.js WebGL Engine for smooth Shadow Silhouette Landscape combat on both Mobile and PC browsers, with full Offline Asset Caching support.</p>
+    <p style="margin-bottom:8px;">Features 3-Round Shadow Dojo Combat, Blazing Fireball &amp; Celestial Nova Perfect-Hit Power-Ups, Timed Guard Parries, Katana Slash Combos, Arena Unlock Missions, Daily/Weekly Missions, Achievements, and a Katana Armory Shop.</p>
     <p>Support &amp; Inquiries: <strong style="color:var(--cyan);">${SUPPORT_EMAIL}</strong></p>
   `;
   body.appendChild(wrap);
 }
 
 /* ============================================================
-   12. MATCH MANAGEMENT, ANNOUNCEMENTS, SETTINGS & MENU BINDINGS
+   12. MATCH MANAGEMENT, ANNOUNCEMENTS & ORNATE SETTINGS UI
    ============================================================ */
 let p1 = null, p2 = null, menuShowcase = null;
 
@@ -6373,6 +6232,7 @@ function startMatch() {
   trySafeFullscreen();
   if (!isFighterUnlocked(FIGHTERS[STATE.selectedHeroIdx].id)) STATE.selectedHeroIdx = 0;
   if (menuShowcase) { menuShowcase.destroy(); menuShowcase = null; }
+  applyShadowArenaBackground(true);
   STATE.sessionId++;
   STATE.screen = 'fight'; STATE.paused = false; STATE.matchOver = false;
   STATE.round = 1; STATE.p1Wins = 0; STATE.p2Wins = 0;
@@ -6633,26 +6493,25 @@ function updatePreviewInfo() {
   document.getElementById('stat-def').style.width = `${f.defense}%`;
 }
 
-function closeModalPanel() {
-  const panel = document.getElementById('modal-panel');
-  panel.classList.remove('open');
-  panel.classList.remove('sf-settings-mode');
-  const ico = document.getElementById('modal-close-ico');
-  if (ico) ico.innerHTML = '<path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/>';
-}
-
-function openModal(title, htmlBuilder) {
-  const panel = document.getElementById('modal-panel');
-  panel.classList.remove('sf-settings-mode');
-  const ico = document.getElementById('modal-close-ico');
-  if (ico) ico.innerHTML = '<path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/>';
+function openModal(title, htmlBuilder, isSettingsModal = false) {
+  const modalPanel = document.getElementById('modal-panel');
+  modalPanel.classList.toggle('sf-settings-mode', isSettingsModal);
+  const closeBtn = document.getElementById('modal-close');
+  if (isSettingsModal) {
+    closeBtn.innerHTML = `<svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`;
+  } else {
+    closeBtn.innerHTML = `<svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>`;
+  }
   document.getElementById('modal-title').textContent = title;
   const body = document.getElementById('modal-body');
   body.innerHTML = ''; htmlBuilder(body);
-  panel.classList.add('open');
+  modalPanel.classList.add('open');
 }
 
-document.getElementById('modal-close').onclick = closeModalPanel;
+document.getElementById('modal-close').onclick = () => {
+  const modalPanel = document.getElementById('modal-panel');
+  modalPanel.classList.remove('open', 'sf-settings-mode');
+};
 document.getElementById('btn-play').onclick = startMatch;
 
 function openFightersAndOpponentModal(focusOpponent = false) {
@@ -6680,7 +6539,7 @@ function openFightersAndOpponentModal(focusOpponent = false) {
       btn.onclick = () => {
         const i = Number(btn.dataset.i);
         if (btn.dataset.role === 'unlock') {
-          closeModalPanel();
+          document.getElementById('modal-panel').classList.remove('open');
           openSectionPage('mission', 'arena');
           return;
         }
@@ -6694,238 +6553,201 @@ function openFightersAndOpponentModal(focusOpponent = false) {
         openFightersAndOpponentModal(focusOpponent);
       };
     });
-  });
+  }, false);
 }
 
-/* ============================================================================
-   ORNATE SHADOW SETTINGS MODAL (MATCHES REFERENCE IMAGE, NO FILE COUNTS/NAMES)
-   ============================================================================ */
+/* ---- ORNATE SHADOW-FIGHT STYLE SETTINGS MODAL (NO FILE COUNTS OR FILE NAMES) ---- */
 function openSettingsModal() {
-  const panel = document.getElementById('modal-panel');
-  panel.classList.add('sf-settings-mode');
-  document.getElementById('modal-title').textContent = 'Settings';
-  const ico = document.getElementById('modal-close-ico');
-  if (ico) ico.innerHTML = '<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>';
+  openModal('Settings', (body) => {
+    const tabs = [
+      { key: 'audio',    label: 'Audio' },
+      { key: 'graphics', label: 'Graphics' },
+      { key: 'gameplay', label: 'Gameplay' },
+      { key: 'system',   label: 'General' }
+    ];
 
-  const body = document.getElementById('modal-body');
-  body.innerHTML = '';
+    const shell = document.createElement('div');
+    shell.className = 'sf-settings-shell';
 
-  const wrap = document.createElement('div');
-  wrap.className = 'sf-settings-wrap';
+    const navCol = document.createElement('div');
+    navCol.className = 'sf-nav-col';
 
-  const navCol = document.createElement('div');
-  navCol.className = 'sf-nav-col';
-
-  const panelFrame = document.createElement('div');
-  panelFrame.className = 'sf-panel-frame';
-
-  const tabs = [
-    { key: 'audio',    label: 'Audio' },
-    { key: 'graphics', label: 'Graphics' },
-    { key: 'control',  label: 'Control' },
-    { key: 'visual',   label: 'Visual' },
-    { key: 'general',  label: 'General' }
-  ];
-
-  function createSliderRow(label, value, onInput) {
-    const row = document.createElement('div');
-    row.className = 'sf-row';
-    const lbl = document.createElement('div');
-    lbl.className = 'sf-row-label';
-    lbl.textContent = label;
-
-    const sw = document.createElement('div');
-    sw.className = 'sf-slider-wrap';
-    const inp = document.createElement('input');
-    inp.type = 'range';
-    inp.min = '0';
-    inp.max = '100';
-    inp.value = String(value);
-    inp.className = 'sf-range';
-    inp.style.setProperty('--val', `${value}%`);
-
-    const valTxt = document.createElement('div');
-    valTxt.className = 'sf-val-txt';
-    valTxt.textContent = `${value}%`;
-
-    inp.oninput = () => {
-      const v = Number(inp.value);
-      inp.style.setProperty('--val', `${v}%`);
-      valTxt.textContent = `${v}%`;
-      onInput(v);
-    };
-
-    sw.append(inp, valTxt);
-    row.append(lbl, sw);
-    return row;
-  }
-
-  function createChoiceRow(label, options, currentVal, onSelect) {
-    const row = document.createElement('div');
-    row.className = 'sf-row';
-    const lbl = document.createElement('div');
-    lbl.className = 'sf-row-label';
-    lbl.textContent = label;
-
-    const grp = document.createElement('div');
-    grp.className = 'sf-choice-group';
-    options.forEach((opt) => {
+    tabs.forEach((t) => {
+      const wrap = document.createElement('div');
+      wrap.className = `sf-hex-wrap ${STATE.activeSettingsTab === t.key ? 'active' : ''}`;
       const btn = document.createElement('button');
-      btn.className = `sf-choice-btn ${opt.val === currentVal ? 'active' : ''}`;
-      btn.textContent = opt.label;
+      btn.className = 'sf-hex-btn';
+      btn.textContent = t.label;
       btn.onclick = () => {
-        onSelect(opt.val);
-        renderTabContent();
+        STATE.activeSettingsTab = t.key;
+        openSettingsModal();
       };
-      grp.appendChild(btn);
+      wrap.appendChild(btn);
+      navCol.appendChild(wrap);
     });
 
-    row.append(lbl, grp);
-    return row;
-  }
+    const panel = document.createElement('div');
+    panel.className = 'sf-panel';
 
-  function renderTabContent() {
-    panelFrame.innerHTML = '';
-    const t = STATE.activeSettingsTab;
+    if (STATE.activeSettingsTab === 'audio') {
+      const musicPct = STATE.bgmEnabled ? STATE.bgmVolume : 0;
+      const sfxPct = STATE.sfxEnabled ? STATE.sfxVolume : 0;
+      panel.innerHTML = `
+        <div class="sf-row">
+          <span class="sf-lbl">Music</span>
+          <div class="sf-ctrl-wrap">
+            <div class="sf-slider-track">
+              <input type="range" min="0" max="100" value="${musicPct}" class="sf-range" id="sf-rng-bgm" style="--pct:${musicPct}%" />
+            </div>
+            <span class="sf-val" id="sf-val-bgm">${musicPct}%</span>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Sound Effect</span>
+          <div class="sf-ctrl-wrap">
+            <div class="sf-slider-track">
+              <input type="range" min="0" max="100" value="${sfxPct}" class="sf-range" id="sf-rng-sfx" style="--pct:${sfxPct}%" />
+            </div>
+            <span class="sf-val" id="sf-val-sfx">${sfxPct}%</span>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Voice &amp; Announcer</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn ${STATE.sfxEnabled ? 'active' : ''}" id="sf-tog-sfx">${STATE.sfxEnabled ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Arena Music</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn ${STATE.bgmEnabled ? 'active' : ''}" id="sf-tog-bgm">${STATE.bgmEnabled ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+      `;
 
-    if (t === 'audio') {
-      panelFrame.appendChild(createSliderRow('Music', STATE.bgmEnabled ? STATE.bgmVolume : 0, (v) => {
+      const rngBgm = panel.querySelector('#sf-rng-bgm');
+      const valBgm = panel.querySelector('#sf-val-bgm');
+      rngBgm.oninput = () => {
+        const v = Number(rngBgm.value);
         STATE.bgmVolume = v;
         STATE.bgmEnabled = v > 0;
-        sound.syncVolumes();
-        if (STATE.bgmEnabled && (STATE.screen === 'menu' || STATE.matchOver)) sound.startBGM();
-        else if (!STATE.bgmEnabled) sound.stopBGM();
-      }));
-      panelFrame.appendChild(createSliderRow('Sound Effect', STATE.sfxEnabled ? STATE.sfxVolume : 0, (v) => {
-        STATE.sfxVolume = v;
-        STATE.sfxEnabled = v > 0 || STATE.voiceVolume > 0;
-      }));
-      panelFrame.appendChild(createSliderRow('Voice Over', STATE.voiceVolume, (v) => {
-        STATE.voiceVolume = v;
-        sound.syncVolumes();
-      }));
-      panelFrame.appendChild(createChoiceRow('Background Music', [
-        { label: 'ON', val: true },
-        { label: 'OFF', val: false }
-      ], STATE.bgmEnabled, (val) => {
-        STATE.bgmEnabled = val;
-        if (val) {
-          if (STATE.bgmVolume === 0) STATE.bgmVolume = 30;
-          if (STATE.screen === 'menu' || STATE.matchOver) sound.startBGM();
-        } else {
-          sound.stopBGM();
-        }
-        sound.syncVolumes();
-      }));
-    } else if (t === 'graphics') {
-      panelFrame.appendChild(createChoiceRow('Graphics Quality', [
-        { label: 'LOW', val: 'low' },
-        { label: 'MEDIUM', val: 'med' },
-        { label: 'HIGH', val: 'high' }
-      ], STATE.quality, (val) => {
-        applyQuality(val);
-      }));
-      panelFrame.appendChild(createChoiceRow('Ultra Smooth Mode', [
-        { label: 'ON', val: true },
-        { label: 'OFF', val: false }
-      ], STATE.lowEndMode, (val) => {
-        STATE.lowEndMode = val;
-        applyQuality(val ? 'low' : 'med');
-      }));
-      panelFrame.appendChild(createChoiceRow('Arena Particles', [
-        { label: 'ON', val: true },
-        { label: 'OFF', val: false }
-      ], STATE.ambientParticles, (val) => {
-        STATE.ambientParticles = val;
-        petals.visible = val;
-      }));
-    } else if (t === 'control') {
-      panelFrame.appendChild(createChoiceRow('AI Difficulty', [
-        { label: 'EASY', val: 'easy' },
-        { label: 'NORMAL', val: 'normal' },
-        { label: 'HARD', val: 'hard' }
-      ], STATE.difficulty, (val) => {
-        STATE.difficulty = val;
-      }));
-      const hintRow = document.createElement('div');
-      hintRow.className = 'sf-row';
-      hintRow.innerHTML = `
-        <div class="sf-row-label">Controls Guide</div>
-        <div style="color:#d6c39c;font-size:12.5px;text-align:right;line-height:1.45;">
-          Touch Joystick &amp; Action Buttons<br>
-          PC: A/D Move • W Jump • S Crouch • E/Q Power-Ups • J/K/L Attack • Shift Guard
-        </div>
-      `;
-      panelFrame.appendChild(hintRow);
-    } else if (t === 'visual') {
-      panelFrame.appendChild(createChoiceRow('Arena Theme', [
-        { label: 'MOONLIT DOJO', val: 'moonlit' },
-        { label: 'GOLDEN SANCTUM', val: 'golden' }
-      ], ARENA_CONFIG.backgroundTheme, (val) => {
-        ARENA_CONFIG.backgroundTheme = val;
-        loadedBackdropTex = buildSF2BackdropTexture(val);
-        scene.background = loadedBackdropTex;
-      }));
-      panelFrame.appendChild(createChoiceRow('Damage Numbers', [
-        { label: 'ON', val: true },
-        { label: 'OFF', val: false }
-      ], STATE.showDamageNumbers, (val) => {
-        STATE.showDamageNumbers = val;
-      }));
-      panelFrame.appendChild(createChoiceRow('Combat Hit Sparks', [
-        { label: 'ON', val: true },
-        { label: 'OFF', val: false }
-      ], STATE.showHitEffects, (val) => {
-        STATE.showHitEffects = val;
-      }));
-    } else {
-      const offlineRow = document.createElement('div');
-      offlineRow.className = 'sf-row';
-      offlineRow.innerHTML = `
-        <div class="sf-row-label">Offline Play</div>
-        <div class="sf-choice-group">
-          <button class="sf-choice-btn active" id="sf-sync-btn">Sync Game Data</button>
-          <button class="sf-choice-btn" id="sf-clear-btn">Reset Cache</button>
-        </div>
-      `;
-      panelFrame.appendChild(offlineRow);
-
-      const statusMsg = document.createElement('div');
-      statusMsg.style.cssText = 'font-size:12px;color:#d6c39c;text-align:right;min-height:18px;';
-      statusMsg.textContent = 'Your progress and game data are saved locally on this device.';
-      panelFrame.appendChild(statusMsg);
-
-      offlineRow.querySelector('#sf-sync-btn').onclick = () => {
-        statusMsg.textContent = 'Syncing game data in background...';
-        streamAllAssets().then(() => {
-          statusMsg.textContent = 'Game data synced and ready for offline play.';
-        });
+        rngBgm.style.setProperty('--pct', `${v}%`);
+        valBgm.textContent = `${v}%`;
+        const tog = panel.querySelector('#sf-tog-bgm');
+        if (tog) { tog.textContent = STATE.bgmEnabled ? 'ON' : 'OFF'; tog.classList.toggle('active', STATE.bgmEnabled); }
+        sound.applyVolumes();
       };
-      offlineRow.querySelector('#sf-clear-btn').onclick = async () => {
+
+      const rngSfx = panel.querySelector('#sf-rng-sfx');
+      const valSfx = panel.querySelector('#sf-val-sfx');
+      rngSfx.oninput = () => {
+        const v = Number(rngSfx.value);
+        STATE.sfxVolume = v;
+        STATE.sfxEnabled = v > 0;
+        rngSfx.style.setProperty('--pct', `${v}%`);
+        valSfx.textContent = `${v}%`;
+        const tog = panel.querySelector('#sf-tog-sfx');
+        if (tog) { tog.textContent = STATE.sfxEnabled ? 'ON' : 'OFF'; tog.classList.toggle('active', STATE.sfxEnabled); }
+        sound.applyVolumes();
+      };
+
+      panel.querySelector('#sf-tog-bgm').onclick = () => {
+        STATE.bgmEnabled = !STATE.bgmEnabled;
+        if (STATE.bgmEnabled && STATE.bgmVolume === 0) STATE.bgmVolume = 35;
+        sound.applyVolumes();
+        openSettingsModal();
+      };
+      panel.querySelector('#sf-tog-sfx').onclick = () => {
+        STATE.sfxEnabled = !STATE.sfxEnabled;
+        if (STATE.sfxEnabled && STATE.sfxVolume === 0) STATE.sfxVolume = 90;
+        sound.applyVolumes();
+        openSettingsModal();
+      };
+    } else if (STATE.activeSettingsTab === 'graphics') {
+      panel.innerHTML = `
+        <div class="sf-row">
+          <span class="sf-lbl">Graphics Quality</span>
+          <div class="sf-opt-group">
+            ${['low', 'med', 'high'].map(q => `<button class="sf-opt-btn ${STATE.quality === q ? 'active' : ''}" data-qual="${q}">${q.toUpperCase()}</button>`).join('')}
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Smooth FPS Mode</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn ${STATE.lowEndMode ? 'active' : ''}" id="sf-tog-lowend">${STATE.lowEndMode ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+      `;
+      panel.querySelectorAll('[data-qual]').forEach((b) => {
+        b.onclick = () => { applyQuality(b.dataset.qual); openSettingsModal(); };
+      });
+      panel.querySelector('#sf-tog-lowend').onclick = () => {
+        STATE.lowEndMode = !STATE.lowEndMode;
+        applyQuality(STATE.lowEndMode ? 'low' : 'med');
+        openSettingsModal();
+      };
+    } else if (STATE.activeSettingsTab === 'gameplay') {
+      panel.innerHTML = `
+        <div class="sf-row">
+          <span class="sf-lbl">AI Difficulty</span>
+          <div class="sf-opt-group">
+            ${['easy', 'normal', 'hard'].map(d => `<button class="sf-opt-btn ${STATE.difficulty === d ? 'active' : ''}" data-diff="${d}">${d.toUpperCase()}</button>`).join('')}
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Arena Stage</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn active" id="sf-next-bg">${(ARENA_CONFIG.backgrounds[STATE.activeBgIdx]?.name) || 'Shadow Arena'}</button>
+          </div>
+        </div>
+      `;
+      panel.querySelectorAll('[data-diff]').forEach((b) => {
+        b.onclick = () => { STATE.difficulty = b.dataset.diff; openSettingsModal(); };
+      });
+      panel.querySelector('#sf-next-bg').onclick = async () => {
+        const list = ARENA_CONFIG.backgrounds || [];
+        if (list.length > 1) {
+          STATE.activeBgIdx = (STATE.activeBgIdx + 1) % list.length;
+          await applyShadowArenaBackground(false);
+          openSettingsModal();
+        }
+      };
+    } else {
+      panel.innerHTML = `
+        <div class="sf-row">
+          <span class="sf-lbl">Offline Mode</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn active" id="sf-btn-sync">Sync Offline Data</button>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Storage Cache</span>
+          <div class="sf-opt-group">
+            <button class="sf-opt-btn" id="sf-btn-clear">Clear Saved Cache</button>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Game Version</span>
+          <span class="sf-val" style="min-width:auto;">v11.5 Shadow</span>
+        </div>
+      `;
+      panel.querySelector('#sf-btn-sync').onclick = async (e) => {
+        const btn = e.currentTarget;
+        btn.textContent = 'Syncing...';
+        btn.disabled = true;
+        await streamAllAssets();
+        btn.textContent = 'Synced!';
+        btn.disabled = false;
+      };
+      panel.querySelector('#sf-btn-clear').onclick = async () => {
         if ('caches' in window) await caches.delete(CACHE_NAME);
-        statusMsg.textContent = 'Offline cache has been reset.';
+        alert('Saved cache cleared!');
       };
     }
-  }
 
-  tabs.forEach((tab) => {
-    const btn = document.createElement('button');
-    btn.className = `sf-tab-btn ${STATE.activeSettingsTab === tab.key ? 'active' : ''}`;
-    btn.textContent = tab.label;
-    btn.onclick = () => {
-      STATE.activeSettingsTab = tab.key;
-      navCol.querySelectorAll('.sf-tab-btn').forEach((b, idx) => {
-        b.classList.toggle('active', tabs[idx].key === tab.key);
-      });
-      renderTabContent();
-    };
-    navCol.appendChild(btn);
-  });
-
-  renderTabContent();
-  wrap.append(navCol, panelFrame);
-  body.appendChild(wrap);
-  panel.classList.add('open');
+    shell.append(navCol, panel);
+    body.appendChild(shell);
+  }, true);
 }
 
 document.getElementById('btn-character').onclick = () => openFightersAndOpponentModal(false);
@@ -6978,16 +6800,14 @@ function animate() {
   const rawDt = Math.min(clock.getDelta(), 0.05);
   const elapsed = clock.elapsedTime;
 
-  if (STATE.ambientParticles) {
-    const posArr = petals.geometry.attributes.position.array;
-    for (let i = 0; i < activePetals; i++) {
-      const idx = i * 3;
-      posArr[idx] += Math.sin(elapsed + i) * 0.25 * rawDt;
-      posArr[idx + 1] -= 0.72 * rawDt;
-      if (posArr[idx + 1] < 0) { posArr[idx + 1] = 8.2; posArr[idx] = (Math.random() - 0.5) * 18; }
-    }
-    petals.geometry.attributes.position.needsUpdate = true;
+  const posArr = petals.geometry.attributes.position.array;
+  for (let i = 0; i < activePetals; i++) {
+    const idx = i * 3;
+    posArr[idx] += Math.sin(elapsed + i) * 0.25 * rawDt;
+    posArr[idx + 1] -= 0.72 * rawDt;
+    if (posArr[idx + 1] < 0) { posArr[idx + 1] = 8.2; posArr[idx] = (Math.random() - 0.5) * 18; }
   }
+  petals.geometry.attributes.position.needsUpdate = true;
 
   for (let i = 0; i < SPARK_POOL.length; i++) {
     const s = SPARK_POOL[i];
@@ -7105,7 +6925,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-initSF2Arena();
 checkOptionalLogo();
 applyActionButtonImages();
 applyHomeCardImages();
