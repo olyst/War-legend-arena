@@ -1146,6 +1146,438 @@
   .pill-btn.locked-btn { background: rgba(255,255,255,0.04); color: #94a3b8; border-color: rgba(255,255,255,0.12); }
 
   /* =========================================================
+     PRO VS OPPONENT SLIPPING / CAROUSEL SELECTOR MODAL
+     ========================================================= */
+  .modal-overlay.vs-modal-mode {
+    background: radial-gradient(circle at 50% 35%, rgba(28, 16, 22, 0.92) 0%, rgba(5, 7, 14, 0.97) 80%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px 14px;
+  }
+  .modal-overlay.vs-modal-mode .modal-box {
+    width: min(820px, 96vw);
+    max-height: 94vh;
+    background: linear-gradient(180deg, rgba(16, 20, 38, 0.97), rgba(8, 11, 22, 0.99));
+    border: 1.5px solid rgba(217, 167, 74, 0.68);
+    border-radius: 14px;
+    padding: 12px 18px 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.92), inset 0 0 28px rgba(255, 184, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-overlay.vs-modal-mode .modal-header {
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(217, 167, 74, 0.28);
+    flex-shrink: 0;
+  }
+  .modal-overlay.vs-modal-mode .modal-header h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(15px, 2vw, 20px);
+    letter-spacing: 1.4px;
+    color: #ffe39a;
+  }
+  .vs-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vs-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .vs-fighter-panel {
+    background: linear-gradient(145deg, rgba(22, 28, 52, 0.95), rgba(10, 13, 25, 0.98));
+    border: 1.5px solid rgba(217, 167, 74, 0.55);
+    border-radius: 11px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vs-fighter-panel.opponent {
+    flex-direction: row-reverse;
+    text-align: right;
+    border-color: rgba(0, 212, 255, 0.6);
+    background: linear-gradient(145deg, rgba(16, 26, 46, 0.95), rgba(9, 12, 24, 0.98));
+  }
+  .vs-fighter-panel.opponent.is-locked {
+    border-color: rgba(245, 158, 11, 0.72);
+  }
+  .vs-portrait {
+    width: clamp(54px, 7.5vw, 76px);
+    height: clamp(54px, 7.5vw, 76px);
+    border-radius: 50%;
+    border: 2.5px solid var(--gold);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #0b1020;
+    box-shadow: 0 0 14px rgba(255, 184, 0, 0.35);
+  }
+  .vs-fighter-panel.opponent .vs-portrait {
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+  }
+  .vs-portrait img, .vs-portrait svg { width: 100%; height: 100%; object-fit: cover; }
+  .vs-info { flex: 1; min-width: 0; }
+  .vs-role-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+  }
+  .vs-fighter-panel.opponent .vs-role-row { justify-content: flex-end; }
+  .vs-role-tag {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(255, 184, 0, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(255, 184, 0, 0.5);
+  }
+  .vs-fighter-panel.opponent .vs-role-tag {
+    background: rgba(0, 212, 255, 0.16);
+    color: var(--cyan);
+    border-color: rgba(0, 212, 255, 0.55);
+  }
+  .vs-lock-tag {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(230, 36, 41, 0.2);
+    color: #fbbf24;
+    border: 1px solid #f59e0b;
+    cursor: pointer;
+  }
+  .vs-name {
+    font-size: clamp(13px, 1.7vw, 16px);
+    font-weight: 900;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vs-desc {
+    font-size: 10px;
+    color: #a6b4d4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+  .vs-stats { display: flex; flex-direction: column; gap: 3px; }
+  .vs-stat-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #9aa7cc;
+  }
+  .vs-fighter-panel.opponent .vs-stat-line { flex-direction: row-reverse; }
+  .vs-stat-line span { width: 30px; flex-shrink: 0; }
+  .vs-stat-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .vs-stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff7b00, var(--gold));
+    transition: width 0.2s ease;
+  }
+  .vs-fighter-panel.opponent .vs-stat-fill {
+    background: linear-gradient(90deg, #6366f1, var(--cyan));
+    margin-left: auto;
+  }
+
+  .vs-emblem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .vs-emblem-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff5e3a, #b91c1c 68%, #2a0608 100%);
+    border: 2px solid #ffe08a;
+    box-shadow: 0 0 18px rgba(230, 36, 41, 0.65);
+    display: grid;
+    place-items: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 900;
+    font-style: italic;
+    color: #fff6d1;
+    text-shadow: 0 2px 4px #000;
+  }
+
+  .vs-player-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(12, 16, 30, 0.9);
+    border: 1px solid rgba(217, 167, 74, 0.35);
+    border-radius: 9px;
+    padding: 6px 10px;
+    overflow-x: auto;
+  }
+  .vs-player-switch-row.prioritized {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.22);
+  }
+  .vs-row-lbl {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vs-player-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .vs-mini-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(24, 30, 54, 0.9);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .vs-mini-pill:hover { border-color: var(--gold); }
+  .vs-mini-pill.active {
+    background: linear-gradient(180deg, #ffd24c, #d98200);
+    color: #111;
+    border-color: #fff3b0;
+  }
+  .vs-mini-pill.locked {
+    opacity: 0.65;
+    border-style: dashed;
+    color: #94a3b8;
+  }
+
+  .vs-slip-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .vs-slip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+    text-transform: uppercase;
+  }
+  .vs-slip-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vs-slip-arrow {
+    width: 34px;
+    height: 92px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(217, 167, 74, 0.65);
+    background: linear-gradient(180deg, rgba(28, 34, 58, 0.95), rgba(11, 14, 26, 0.98));
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, background 0.14s ease;
+  }
+  .vs-slip-arrow:hover, .vs-slip-arrow:active {
+    background: rgba(255, 184, 0, 0.25);
+    border-color: #fff;
+    color: #fff;
+    transform: scale(0.96);
+  }
+  .vs-slip-arrow svg { width: 22px; height: 22px; fill: currentColor; }
+
+  .vs-slip-track {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 8px 34%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    background: radial-gradient(circle at center, rgba(0, 212, 255, 0.08), rgba(6, 8, 18, 0.88));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    touch-action: pan-x;
+  }
+  .vs-slip-track::-webkit-scrollbar { display: none; }
+  .vs-slip-track.dragging { cursor: grabbing; scroll-behavior: auto; }
+
+  .vs-slip-card {
+    width: 96px;
+    height: 92px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(22, 28, 52, 0.95), rgba(10, 13, 25, 0.98));
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    opacity: 0.72;
+    transform: scale(0.92);
+    transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+  }
+  .vs-slip-card.active {
+    opacity: 1;
+    transform: scale(1.06);
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.55), inset 0 0 12px rgba(255, 184, 0, 0.2);
+    z-index: 2;
+  }
+  .vs-slip-card-thumb {
+    width: 100%;
+    height: 68px;
+    overflow: hidden;
+    background: #0b1020;
+  }
+  .vs-slip-card-thumb img, .vs-slip-card-thumb svg { width: 100%; height: 100%; object-fit: cover; }
+  .vs-slip-card-name {
+    height: 24px;
+    background: rgba(0,0,0,0.88);
+    font-size: 10.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f8fafc;
+    padding: 0 4px;
+  }
+  .vs-slip-card.active .vs-slip-card-name {
+    color: var(--cyan);
+  }
+  .vs-slip-card .vs-card-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.84);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+  }
+  .vs-slip-card .vs-pwr-chip {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(0,0,0,0.78);
+    border: 1px solid rgba(255, 184, 0, 0.45);
+    border-radius: 6px;
+    padding: 1px 4px;
+    font-size: 8.5px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .vs-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .vs-hint-txt {
+    font-size: 10.5px;
+    color: #94a3b8;
+  }
+  .vs-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .vs-confirm-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1.5px solid #fff3b0;
+    background: linear-gradient(180deg, #ffd24c, #d98200);
+    color: #111;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255, 165, 0, 0.35);
+  }
+  .vs-fight-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1.5px solid #ffd257;
+    background: linear-gradient(90deg, #ff7b00, #d91e26);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(230, 36, 41, 0.45);
+  }
+
+  @media screen and (max-height: 460px) {
+    .modal-overlay.vs-modal-mode { padding: 6px 10px; }
+    .modal-overlay.vs-modal-mode .modal-box { padding: 8px 14px 10px; max-height: 96vh; }
+    .modal-overlay.vs-modal-mode .modal-header { padding-bottom: 4px; margin-bottom: 6px; }
+    .vs-shell { gap: 6px; }
+    .vs-fighter-panel { padding: 6px 10px; gap: 8px; }
+    .vs-portrait { width: 46px; height: 46px; }
+    .vs-desc { display: none; }
+    .vs-emblem-circle { width: 34px; height: 34px; font-size: 13px; }
+    .vs-player-switch-row { padding: 4px 8px; }
+    .vs-slip-arrow { height: 74px; width: 30px; }
+    .vs-slip-track { padding: 6px 32%; }
+    .vs-slip-card { width: 82px; height: 74px; }
+    .vs-slip-card-thumb { height: 53px; }
+    .vs-slip-card-name { height: 21px; font-size: 9.5px; }
+    .vs-confirm-btn, .vs-fight-btn { padding: 6px 14px; font-size: 11px; }
+  }
+
+  /* =========================================================
      ORNATE SHADOW-FIGHT STYLE SETTINGS MODAL
      ========================================================= */
   .modal-overlay.sf-settings-mode {
@@ -3831,8 +4263,9 @@ const BONE_ALIASES = {
 };
 
 const KEY_KNOCKDOWN_BONES = new Set([
-  'hips', 'spine', 'spine2', 'head',
-  'leftforearm', 'rightforearm', 'leftleg', 'rightleg',
+  'hips', 'spine', 'spine1', 'spine2', 'head',
+  'leftarm', 'rightarm', 'leftforearm', 'rightforearm', 'lefthand', 'righthand',
+  'leftupleg', 'rightupleg', 'leftleg', 'rightleg',
   'leftfoot', 'rightfoot', 'lefttoebase', 'righttoebase'
 ]);
 const MOBILE_SKIP_BONE_RE = /(thumb|index|middle|ring|pinky)/;
@@ -4254,7 +4687,7 @@ function spawnFirePowerProjectile(owner, target) {
   slot.owner = owner;
   slot.target = target;
   slot.dir = owner.facing || 1;
-  slot.speed = 16.0;
+  slot.speed = 15.5;
   slot.life = 1.6;
   slot.mesh.position.set(owner.group.position.x + slot.dir * 0.72, owner.group.position.y + 1.15, 0.15);
   slot.mesh.scale.set(slot.dir, 1, 1);
@@ -4268,7 +4701,7 @@ function spawnNovaPowerProjectile(owner, target) {
   slot.owner = owner;
   slot.target = target;
   slot.dir = owner.facing || 1;
-  slot.speed = 18.0;
+  slot.speed = 17.5;
   slot.life = 1.6;
   slot.mesh.position.set(owner.group.position.x + slot.dir * 0.78, owner.group.position.y + 1.25, 0.18);
   slot.mesh.scale.set(slot.dir, 1, 1);
@@ -4280,14 +4713,24 @@ function updateProjectiles(dt) {
   for (const pr of PROJECTILE_POOL) {
     if (!pr.active) continue;
     pr.life -= dt;
-    pr.mesh.position.x += pr.dir * pr.speed * dt;
+    const prevX = pr.mesh.position.x;
+    const nextX = prevX + pr.dir * pr.speed * dt;
+    pr.mesh.position.x = nextX;
     pr.mesh.rotation.x += dt * 12;
 
-    if (pr.target && pr.target.hp > 0) {
-      const dx = Math.abs(pr.mesh.position.x - pr.target.group.position.x);
-      if (dx <= 0.92) {
-        const hitX = pr.target.group.position.x;
-        const hitY = pr.target.group.position.y + 1.15;
+    if (pr.target && pr.target.hp > 0 && pr.target.state !== 'knockdown' && pr.target.state !== 'stand_up') {
+      const tx = pr.target.group.position.x;
+      const ty = pr.target.group.position.y;
+      const bodyHalfW = 0.56;
+      const segMin = Math.min(prevX, nextX) - bodyHalfW;
+      const segMax = Math.max(prevX, nextX) + bodyHalfW;
+      const forwardOk = ((tx - prevX) * pr.dir) >= -bodyHalfW;
+      const targetTop = ty + (pr.target.crouching ? 1.25 : 1.85);
+      const yOk = pr.mesh.position.y >= (ty - 0.25) && pr.mesh.position.y <= targetTop;
+
+      if (forwardOk && yOk && tx >= segMin && tx <= segMax) {
+        const hitX = tx;
+        const hitY = ty + 1.15;
         pr.active = false;
         pr.mesh.visible = false;
 
@@ -4312,15 +4755,25 @@ function updateProjectiles(dt) {
   for (const np of NOVA_POOL) {
     if (!np.active) continue;
     np.life -= dt;
-    np.mesh.position.x += np.dir * np.speed * dt;
+    const prevX = np.mesh.position.x;
+    const nextX = prevX + np.dir * np.speed * dt;
+    np.mesh.position.x = nextX;
     np.mesh.rotation.x += dt * 10;
     np.mesh.rotation.z += dt * 14 * np.dir;
 
-    if (np.target && np.target.hp > 0) {
-      const dx = Math.abs(np.mesh.position.x - np.target.group.position.x);
-      if (dx <= 1.0) {
-        const hitX = np.target.group.position.x;
-        const hitY = np.target.group.position.y + 1.2;
+    if (np.target && np.target.hp > 0 && np.target.state !== 'knockdown' && np.target.state !== 'stand_up') {
+      const tx = np.target.group.position.x;
+      const ty = np.target.group.position.y;
+      const bodyHalfW = 0.62;
+      const segMin = Math.min(prevX, nextX) - bodyHalfW;
+      const segMax = Math.max(prevX, nextX) + bodyHalfW;
+      const forwardOk = ((tx - prevX) * np.dir) >= -bodyHalfW;
+      const targetTop = ty + (np.target.crouching ? 1.3 : 1.92);
+      const yOk = np.mesh.position.y >= (ty - 0.25) && np.mesh.position.y <= targetTop;
+
+      if (forwardOk && yOk && tx >= segMin && tx <= segMax) {
+        const hitX = tx;
+        const hitY = ty + 1.2;
         np.active = false;
         np.mesh.visible = false;
 
@@ -4373,7 +4826,6 @@ function spawnDmgPopup(worldX, worldY, text, color) {
   sy = THREE.MathUtils.clamp(sy, 72, Math.max(72, vh - 96));
 
   const now = performance.now();
-  // Prevent overlapping or visually concatenated popups when cast + hit happen rapidly
   for (let pass = 0; pass < 5; pass++) {
     let collided = false;
     for (let i = 0; i < DMG_POOL.length; i++) {
@@ -4855,7 +5307,7 @@ class Fighter {
       return;
     }
 
-    const fade = isOneShot ? 0.035 : 0.09;
+    const fade = isOneShot ? 0.055 : 0.1;
     if (this.currentAction) this.currentAction.fadeOut(fade);
     next.reset();
     next.enabled = true;
@@ -4893,6 +5345,11 @@ class Fighter {
     if (this.powerupCharges <= 0 || this.powerupCooldown > 0) return;
     if (['hit', 'stand_up', 'knockdown', 'victory', 'intro'].includes(this.state)) return;
 
+    if (opponent && opponent.hp > 0) {
+      this.facing = opponent.group.position.x >= this.group.position.x ? 1 : -1;
+      this.group.rotation.y = this.facing === 1 ? Math.PI / 2 : -Math.PI / 2;
+    }
+
     this.powerupCharges = Math.max(0, this.powerupCharges - 1);
     this.powerupCooldown = 12.0;
 
@@ -4904,8 +5361,8 @@ class Fighter {
 
     const castKey = this.actions.fireball ? 'fireball' : (this.actions.slash_2 ? 'slash_2' : (this.actions.punch_3 ? 'punch_3' : 'slash'));
     const rawDur = this.getClipDuration(castKey, 0.85);
-    const targetDur = THREE.MathUtils.clamp(rawDur, 0.48, 0.95);
-    const speedMul = Math.max(1.05, rawDur / targetDur);
+    const targetDur = THREE.MathUtils.clamp(rawDur, 0.62, 1.05);
+    const speedMul = THREE.MathUtils.clamp(rawDur / targetDur, 0.92, 1.25);
     this.stateTimer = targetDur;
 
     this.playAnim(castKey, speedMul);
@@ -4926,6 +5383,11 @@ class Fighter {
     if (this.powerup2Charges <= 0 || this.powerup2Cooldown > 0) return;
     if (['hit', 'stand_up', 'knockdown', 'victory', 'intro'].includes(this.state)) return;
 
+    if (opponent && opponent.hp > 0) {
+      this.facing = opponent.group.position.x >= this.group.position.x ? 1 : -1;
+      this.group.rotation.y = this.facing === 1 ? Math.PI / 2 : -Math.PI / 2;
+    }
+
     this.powerup2Charges = Math.max(0, this.powerup2Charges - 1);
     this.powerup2Cooldown = 14.0;
 
@@ -4934,7 +5396,7 @@ class Fighter {
     this.blocking = false;
     this.queuedAction = null;
     this.attackApplied = true;
-    this.stateTimer = 0.56;
+    this.stateTimer = 0.72;
 
     if (this.onGround) {
       this.vy = 4.1;
@@ -4942,7 +5404,7 @@ class Fighter {
     }
 
     const novaAnim = this.actions.air_slash ? 'air_slash' : (this.actions.slash_2 ? 'slash_2' : (this.actions.kick_3 ? 'kick_3' : 'slash'));
-    this.playAnim(novaAnim, 1.38);
+    this.playAnim(novaAnim, 1.05);
     sound.play('nova');
     sound.play('sword');
     shakeCamera(0.18);
@@ -4980,24 +5442,24 @@ class Fighter {
     if (this.hp <= 0) {
       this.state = 'knockdown';
       this.hitAnimType = 'hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 2.2;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.9;
       this.stateTimer = this.getClipDuration('knockdown', 1.8);
-      this.playAnim('knockdown', 1.15);
+      this.playAnim('knockdown', 1.0);
     } else if (this.actions.katana_hit) {
       const rawDur = this.getClipDuration('katana_hit', 1.35);
-      const targetDur = Math.min(1.4, Math.max(1.0, rawDur));
-      const speedMul = rawDur > 1.4 ? (rawDur / 1.35) : 1.05;
+      const targetDur = THREE.MathUtils.clamp(rawDur, 1.05, 1.55);
+      const speedMul = THREE.MathUtils.clamp(rawDur / targetDur, 0.92, 1.18);
       this.state = 'hit';
       this.hitAnimType = 'katana_hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 2.0;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.75;
       this.stateTimer = targetDur;
       this.playAnim('katana_hit', speedMul);
     } else {
       this.state = 'hit';
       this.hitAnimType = 'katana_hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 1.8;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.65;
       this.stateTimer = 1.25;
-      this.playAnim('hit', 1.1);
+      this.playAnim('hit', 1.0);
     }
   }
 
@@ -5026,24 +5488,24 @@ class Fighter {
     if (this.hp <= 0) {
       this.state = 'knockdown';
       this.hitAnimType = 'hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 2.5;
+      this.knockbackVx = (attackerFacing || -this.facing) * 2.1;
       this.stateTimer = this.getClipDuration('knockdown', 1.8);
-      this.playAnim('knockdown', 1.15);
+      this.playAnim('knockdown', 1.0);
     } else if (this.actions.katana_hit) {
       const rawDur = this.getClipDuration('katana_hit', 1.35);
-      const targetDur = Math.min(1.4, Math.max(1.0, rawDur));
-      const speedMul = rawDur > 1.4 ? (rawDur / 1.35) : 1.05;
+      const targetDur = THREE.MathUtils.clamp(rawDur, 1.05, 1.55);
+      const speedMul = THREE.MathUtils.clamp(rawDur / targetDur, 0.92, 1.18);
       this.state = 'hit';
       this.hitAnimType = 'katana_hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 2.15;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.9;
       this.stateTimer = targetDur;
       this.playAnim('katana_hit', speedMul);
     } else {
       this.state = 'hit';
       this.hitAnimType = 'katana_hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 1.95;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.75;
       this.stateTimer = 1.25;
-      this.playAnim('hit', 1.1);
+      this.playAnim('hit', 1.0);
     }
   }
 
@@ -5099,21 +5561,21 @@ class Fighter {
     this.state = type; this.attackApplied = false; this.blocking = false;
     this.queuedAction = null; this.queueTimer = 0;
 
-    const rawClipDur = this.getClipDuration(animKey, type === 'punch' ? 0.32 : (type === 'kick' ? 0.40 : 0.48));
+    const rawClipDur = this.getClipDuration(animKey, type === 'punch' ? 0.44 : (type === 'kick' ? 0.56 : 0.68));
     let targetDur = rawClipDur;
-    let speedScale = 1.25;
+    let speedScale = 1.0;
 
     if (type === 'punch') {
-      targetDur = THREE.MathUtils.clamp(rawClipDur / 1.45, 0.26, 0.36);
-      speedScale = Math.max(1.26, rawClipDur / targetDur);
+      targetDur = THREE.MathUtils.clamp(rawClipDur / 1.05, 0.38, 0.52);
+      speedScale = THREE.MathUtils.clamp(rawClipDur / targetDur, 0.92, 1.32);
       sound.play('punch');
     } else if (type === 'kick') {
-      targetDur = THREE.MathUtils.clamp(rawClipDur / 1.35, 0.33, 0.44);
-      speedScale = Math.max(1.2, rawClipDur / targetDur);
+      targetDur = THREE.MathUtils.clamp(rawClipDur / 1.02, 0.48, 0.66);
+      speedScale = THREE.MathUtils.clamp(rawClipDur / targetDur, 0.90, 1.28);
       sound.play('punch');
     } else if (type === 'slash') {
-      targetDur = THREE.MathUtils.clamp(rawClipDur / 1.28, 0.40, 0.54);
-      speedScale = Math.max(1.18, rawClipDur / targetDur);
+      targetDur = THREE.MathUtils.clamp(rawClipDur, 0.58, 0.78);
+      speedScale = THREE.MathUtils.clamp(rawClipDur / targetDur, 0.88, 1.24);
       sound.play('sword');
     }
 
@@ -5142,12 +5604,12 @@ class Fighter {
 
       if (isTimedParry && this.actions.parry) {
         this.state = 'parry';
-        this.stateTimer = Math.min(0.36, this.getClipDuration('parry', 0.32));
-        this.playAnim('parry', 1.2);
+        this.stateTimer = Math.min(0.45, this.getClipDuration('parry', 0.42));
+        this.playAnim('parry', 1.0);
       } else if (this.actions.block_hit) {
         this.state = 'block_hit';
-        this.stateTimer = Math.min(0.26, this.getClipDuration('block_hit', 0.22));
-        this.playAnim('block_hit', 1.2);
+        this.stateTimer = Math.min(0.36, this.getClipDuration('block_hit', 0.32));
+        this.playAnim('block_hit', 1.0);
       }
       return false;
     }
@@ -5164,24 +5626,24 @@ class Fighter {
     spawnDmgPopup(sparkX, 2.02, label, isPerfect ? '#ffb800' : '#ff4d4d');
     sound.play('hit');
     shakeCamera(isPerfect ? 0.20 : 0.10);
-    STATE.hitStop = isPerfect ? 0.048 : 0.024;
+    STATE.hitStop = isPerfect ? 0.052 : 0.028;
 
     this.queuedAction = null;
     this.currentAttackAnim = null;
     if (this.hp <= 0) {
       this.state = 'knockdown';
       this.hitAnimType = 'hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * (attackType === 'slash' ? 1.9 : 1.1);
+      this.knockbackVx = (attackerFacing || -this.facing) * (attackType === 'slash' ? 1.85 : 1.15);
       this.stateTimer = this.getClipDuration('knockdown', 1.8);
-      this.playAnim('knockdown', 1.15);
+      this.playAnim('knockdown', 1.0);
       spawnDustRing(this.group.position.x, 0.95);
     } else if (attackType === 'slash' && this.actions.katana_hit) {
       const rawDur = this.getClipDuration('katana_hit', 1.35);
-      const targetDur = Math.min(1.4, Math.max(1.0, rawDur));
-      const speedMul = rawDur > 1.4 ? (rawDur / 1.35) : 1.05;
+      const targetDur = THREE.MathUtils.clamp(rawDur, 1.05, 1.55);
+      const speedMul = THREE.MathUtils.clamp(rawDur / targetDur, 0.92, 1.18);
       this.state = 'hit';
       this.hitAnimType = 'katana_hit';
-      this.knockbackVx = (attackerFacing || -this.facing) * 1.8;
+      this.knockbackVx = (attackerFacing || -this.facing) * 1.65;
       this.stateTimer = targetDur;
       this.playAnim('katana_hit', speedMul);
       spawnDustRing(this.group.position.x, 0.78);
@@ -5189,15 +5651,15 @@ class Fighter {
       this.state = 'hit';
       this.hitAnimType = 'stagger';
       this.knockbackVx = (attackerFacing || -this.facing) * 1.05;
-      this.stateTimer = Math.min(0.48, this.getClipDuration('stagger', 0.48));
-      this.playAnim('stagger', 1.25);
+      this.stateTimer = Math.min(0.62, this.getClipDuration('stagger', 0.58));
+      this.playAnim('stagger', 1.05);
     } else {
       this.state = 'hit';
       this.hitAnimType = 'hit';
       this.knockbackVx = (attackerFacing || -this.facing) * 0.65;
       if (!this.actions.hit) this.hitRecoilTimer = 0.24;
-      this.stateTimer = Math.min(0.34, this.getClipDuration('hit', 0.34));
-      this.playAnim('hit', 1.28);
+      this.stateTimer = Math.min(0.44, this.getClipDuration('hit', 0.42));
+      this.playAnim('hit', 1.05);
     }
     return true;
   }
@@ -5228,9 +5690,10 @@ class Fighter {
       this.powerup2Cooldown = Math.max(0, this.powerup2Cooldown - dt);
     }
 
-    if (Math.abs(this.knockbackVx) > 0.03) {
+    if (Math.abs(this.knockbackVx) > 0.08) {
       this.group.position.x += this.knockbackVx * dt;
-      this.knockbackVx *= Math.exp(-5.8 * dt);
+      const damp = (this.state === 'knockdown' || this.state === 'stand_up') ? 10.5 : 6.4;
+      this.knockbackVx *= Math.exp(-damp * dt);
     } else {
       this.knockbackVx = 0;
     }
@@ -5243,10 +5706,11 @@ class Fighter {
     if (this.blocking) this.blockElapsed += dt;
     else this.blockElapsed = 0;
 
+    const isActiveAttack = ['punch', 'kick', 'slash', 'powerup', 'powerup2'].includes(this.state);
     if (this.state === 'victory') {
       this.group.rotation.y = THREE.MathUtils.lerp(this.group.rotation.y, 0.18 * this.facing, 1 - Math.exp(-6 * dt));
     } else {
-      if (this.hp > 0 && opponent && this.state !== 'knockdown') {
+      if (this.hp > 0 && opponent && !isActiveAttack && this.state !== 'knockdown' && this.state !== 'stand_up' && this.state !== 'hit') {
         this.facing = opponent.group.position.x >= this.group.position.x ? 1 : -1;
       }
       this.group.rotation.y = this.facing === 1 ? Math.PI / 2 : -Math.PI / 2;
@@ -5269,25 +5733,27 @@ class Fighter {
           this.state = 'idle';
         }
       }
+    } else {
+      this.group.position.y = Math.max(0, this.group.position.y);
     }
 
     if (this.stateTimer > 0) {
       this.stateTimer -= dt;
       if (!this.attackApplied && ['punch', 'kick', 'slash'].includes(this.state)) {
-        const winStart = this.attackDuration * 0.88;
-        const winEnd = this.attackDuration * 0.20;
-        const peakTime = this.attackDuration * 0.60;
+        const winStart = this.attackDuration * 0.60;
+        const winEnd = this.attackDuration * 0.34;
+        const peakTime = this.attackDuration * 0.48;
 
-        if (this.stateTimer <= winStart && this.stateTimer >= winEnd && opponent && opponent.hp > 0) {
+        if (this.stateTimer <= winStart && this.stateTimer >= winEnd && opponent && opponent.hp > 0 && opponent.state !== 'knockdown') {
           const dxSigned = opponent.group.position.x - this.group.position.x;
           const dist = Math.abs(dxSigned);
-          const isFacingTarget = (dxSigned * this.facing) >= -0.35;
-          const reach = this.state === 'slash' ? 2.48 : this.state === 'kick' ? 2.15 : 1.96;
+          const isFacingTarget = (dxSigned * this.facing) >= 0.05;
+          const reach = this.state === 'slash' ? 2.12 : this.state === 'kick' ? 1.78 : 1.55;
           const dy = Math.abs(this.group.position.y - opponent.group.position.y);
 
-          if (isFacingTarget && dist <= reach && dy < 1.45) {
+          if (isFacingTarget && dist <= reach && dy < 1.25) {
             const isCounter = ['punch', 'kick', 'slash'].includes(opponent.state) && !opponent.attackApplied;
-            const isSweetTiming = Math.abs(this.stateTimer - peakTime) < 0.095 && dist <= reach * 0.90;
+            const isSweetTiming = Math.abs(this.stateTimer - peakTime) < 0.065 && dist <= reach * 0.88;
             const isPerfect = !opponent.blocking && (isCounter || isSweetTiming);
 
             const isFinisher = ['punch_3', 'kick_3', 'slash_2'].includes(this.currentAttackAnim);
@@ -5301,10 +5767,10 @@ class Fighter {
             if (landed) {
               this.comboCount++;
               this.comboResetTimer = 2.2;
-              const instantPush = (this.state === 'slash' ? 0.30 : 0.22) * (isPerfect ? 1.15 : 1.0) * (isFinisher ? 1.25 : 1.0);
+              const instantPush = (this.state === 'slash' ? 0.24 : 0.18) * (isPerfect ? 1.15 : 1.0) * (isFinisher ? 1.2 : 1.0);
               opponent.group.position.x += this.facing * instantPush;
             } else {
-              opponent.group.position.x += this.facing * 0.18;
+              opponent.group.position.x += this.facing * 0.16;
             }
             this.attackApplied = true;
           }
@@ -5315,8 +5781,8 @@ class Fighter {
           this.state = 'stand_up';
           this.hitAnimType = 'hit';
           this.currentAttackAnim = null;
-          this.stateTimer = Math.min(0.85, this.getClipDuration('stand_up', 0.8));
-          this.playAnim('stand_up', 1.3);
+          this.stateTimer = Math.min(0.95, this.getClipDuration('stand_up', 0.9));
+          this.playAnim('stand_up', 1.05);
         } else {
           this.state = 'idle';
           this.hitAnimType = 'hit';
@@ -5338,7 +5804,7 @@ class Fighter {
       this.blocking = !!input.block;
       this.crouching = !!input.down && this.onGround && !this.blocking;
       if (input.jump && this.onGround && !this.blocking) {
-        this.vy = 8.2; this.onGround = false; this.state = 'jump'; this.playAnim('jump', 1.05);
+        this.vy = 8.2; this.onGround = false; this.state = 'jump'; this.playAnim('jump', 1.0);
       } else if (this.blocking) {
         this.state = 'block'; this.playAnim('block');
       } else if (this.crouching) {
@@ -5402,7 +5868,7 @@ class Fighter {
         }
         if (Number.isFinite(minBoneY)) {
           const minOffsetWithoutModelY = (minBoneY - this.group.position.y) - this.modelRoot.position.y;
-          const targetY = THREE.MathUtils.clamp(0.05 - minOffsetWithoutModelY, this.baseModelY - 1.65, this.baseModelY + 0.15);
+          const targetY = THREE.MathUtils.clamp(0.05 - minOffsetWithoutModelY, this.baseModelY - 1.45, this.baseModelY + 1.35);
           this.modelRoot.position.y = THREE.MathUtils.lerp(this.modelRoot.position.y, targetY, 1 - Math.exp(-26 * dt));
         }
       } else if (this.state === 'knockdown') {
@@ -5587,9 +6053,8 @@ function updateAI(dt, ai, target) {
   const dir = target.group.position.x > ai.group.position.x ? 1 : -1;
   const playerAttacking = ['punch', 'kick', 'slash', 'powerup', 'powerup2'].includes(target.state);
 
-  // Instant defensive check for Normal / Hard AI when player swings close
   const guardChance = STATE.difficulty === 'hard' ? 0.65 : STATE.difficulty === 'normal' ? 0.36 : 0.14;
-  if (playerAttacking && dist < 2.55 && aiThinkTimer <= 0.08 && !aiInput.block && Math.random() < guardChance) {
+  if (playerAttacking && dist < 2.2 && aiThinkTimer <= 0.08 && !aiInput.block && Math.random() < guardChance) {
     aiInput.block = true;
     aiInput.moveX = 0;
     aiThinkTimer = 0.24;
@@ -5604,17 +6069,16 @@ function updateAI(dt, ai, target) {
     aiThinkTimer = reactRate;
     aiInput.moveX = 0; aiInput.jump = false; aiInput.down = false; aiInput.block = false;
 
-    // Follow-up combo chaining when AI already landed or started an attack
-    if (aiComboLeft > 0 && dist <= 2.35) {
+    if (aiComboLeft > 0 && dist <= 1.95) {
       aiComboLeft--;
       const r = Math.random();
-      if (r < 0.45) ai.triggerAction('punch');
-      else if (r < 0.82 || ai.slashCharges <= 0) ai.triggerAction('kick');
-      else ai.triggerAction('slash');
+      if (r < 0.45 && dist <= 1.52) ai.triggerAction('punch');
+      else if ((r < 0.82 || ai.slashCharges <= 0) && dist <= 1.74) ai.triggerAction('kick');
+      else if (ai.slashCharges > 0 && dist <= 2.05) ai.triggerAction('slash');
+      else aiInput.moveX = dir;
       return aiInput;
     }
 
-    // Mid-range tactical power-up or approach
     if (dist > 3.1 && dist < 6.8 && Math.random() < powerChance) {
       if (ai.powerup2Charges > 0 && ai.powerup2Cooldown <= 0 && Math.random() < 0.48) {
         ai.triggerPowerUp2(target);
@@ -5631,7 +6095,7 @@ function updateAI(dt, ai, target) {
       return aiInput;
     }
 
-    if (dist > 2.35) {
+    if (dist > 1.95) {
       aiInput.moveX = dir;
       if (dist > 3.4 && Math.random() < (STATE.difficulty === 'hard' ? 0.16 : 0.08)) {
         aiInput.jump = true;
@@ -5640,19 +6104,19 @@ function updateAI(dt, ai, target) {
       aiInput.block = true;
     } else if (Math.random() < aggr) {
       const r = Math.random();
-      if (r < 0.42) {
+      if (dist <= 1.50 && r < 0.42) {
         ai.triggerAction('punch');
         aiComboLeft = STATE.difficulty === 'hard' ? 2 : (STATE.difficulty === 'normal' ? 1 : 0);
-      } else if (r < 0.75 || ai.slashCharges <= 0) {
+      } else if (dist <= 1.74 && (r < 0.78 || ai.slashCharges <= 0)) {
         ai.triggerAction('kick');
         aiComboLeft = STATE.difficulty === 'hard' ? 1 : 0;
-      } else {
+      } else if (ai.slashCharges > 0 && dist <= 2.05) {
         ai.triggerAction('slash');
+      } else {
+        aiInput.moveX = dir;
       }
-      // Occasionally space out after an exchange so AI doesn't stand glued
       if (Math.random() < 0.25) aiRetreatTimer = 0.28;
-    } else if (dist < 1.35) {
-      // Tactical spacing step back
+    } else if (dist < 1.25) {
       aiInput.moveX = -dir * 0.85;
       aiRetreatTimer = 0.24;
     } else {
@@ -6433,7 +6897,7 @@ function renderAboutPage(body) {
 }
 
 /* ============================================================
-   12. MATCH MANAGEMENT, ANNOUNCEMENTS & ORNATE SETTINGS UI
+   12. MATCH MANAGEMENT, ANNOUNCEMENTS, VS CAROUSEL & SETTINGS UI
    ============================================================ */
 let p1 = null, p2 = null, menuShowcase = null;
 
@@ -6492,8 +6956,8 @@ function spawnFightersForRound() {
   aiRetreatTimer = 0;
   _lastHud.p1Hp = -1; _lastHud.p2Hp = -1; _lastHud.timer = -1; _lastHud.combo = -1; _lastHud.slashText = ''; _lastHud.powerText = ''; _lastHud.power2Text = '';
 
-  if (p1.actions.intro) { p1.state = 'intro'; p1.stateTimer = STATE.roundFreeze; p1.playAnim('intro', 1.25); }
-  if (p2.actions.intro) { p2.state = 'intro'; p2.stateTimer = STATE.roundFreeze; p2.playAnim('intro', 1.25); }
+  if (p1.actions.intro) { p1.state = 'intro'; p1.stateTimer = STATE.roundFreeze; p1.playAnim('intro', 1.1); }
+  if (p2.actions.intro) { p2.state = 'intro'; p2.stateTimer = STATE.roundFreeze; p2.playAnim('intro', 1.1); }
 
   const isFinal = (STATE.p1Wins === 1 && STATE.p2Wins === 1);
   const displayRound = Math.min(3, STATE.round);
@@ -6566,7 +7030,7 @@ function beginRoundEnd(winner) {
   STATE.roundEndPhase = 'loser';
 
   if (winner === 1) {
-    if (p2.state !== 'knockdown') { p2.state = 'knockdown'; p2.playAnim('knockdown', 1.15); }
+    if (p2.state !== 'knockdown') { p2.state = 'knockdown'; p2.playAnim('knockdown', 1.0); }
     p1.state = 'idle'; p1.playAnim('idle');
     STATE.roundEndTimer = Math.min(1.6, Math.max(1.15, p2.getClipDuration('knockdown', 1.45) * 0.72));
     showAnnounce(STATE.timer <= 0 ? 'TIME UP!' : 'K.O.!', 1.25);
@@ -6577,7 +7041,7 @@ function beginRoundEnd(winner) {
       savePlayerData();
     }
   } else if (winner === 2) {
-    if (p1.state !== 'knockdown') { p1.state = 'knockdown'; p1.playAnim('knockdown', 1.15); }
+    if (p1.state !== 'knockdown') { p1.state = 'knockdown'; p1.playAnim('knockdown', 1.0); }
     p2.state = 'idle'; p2.playAnim('idle');
     STATE.roundEndTimer = Math.min(1.6, Math.max(1.15, p1.getClipDuration('knockdown', 1.45) * 0.72));
     showAnnounce(STATE.timer <= 0 ? 'TIME UP!' : 'K.O.!', 1.25);
@@ -6597,12 +7061,12 @@ function advanceRoundEnd(dt) {
     STATE.roundEndPhase = 'winner';
     if (STATE.roundWinnerIdx === 1) {
       STATE.p1Wins = Math.min(2, STATE.p1Wins + 1);
-      p1.state = 'victory'; p1.playAnim('victory', 1.2);
+      p1.state = 'victory'; p1.playAnim('victory', 1.1);
       STATE.roundEndTimer = Math.min(1.75, Math.max(1.25, p1.getClipDuration('victory', 1.55) * 0.72));
       showAnnounce(`${escapeHtml(p1.cfg.shortName)}<br><span style="color:var(--gold)">WINS ROUND!</span>`, 1.4);
     } else if (STATE.roundWinnerIdx === 2) {
       STATE.p2Wins = Math.min(2, STATE.p2Wins + 1);
-      p2.state = 'victory'; p2.playAnim('victory', 1.2);
+      p2.state = 'victory'; p2.playAnim('victory', 1.1);
       STATE.roundEndTimer = Math.min(1.75, Math.max(1.25, p2.getClipDuration('victory', 1.55) * 0.72));
       showAnnounce(`${escapeHtml(p2.cfg.shortName)}<br><span style="color:var(--gold)">WINS ROUND!</span>`, 1.4);
     }
@@ -6779,9 +7243,21 @@ function updatePreviewInfo() {
   document.getElementById('stat-def').style.width = `${f.defense}%`;
 }
 
-function openModal(title, htmlBuilder, isSettingsModal = false) {
+let activeVsController = null;
+function closeModalPanel() {
   const modalPanel = document.getElementById('modal-panel');
+  modalPanel.classList.remove('open', 'sf-settings-mode', 'vs-modal-mode');
+  activeVsController = null;
+}
+
+function openModal(title, htmlBuilder, modeClass = false) {
+  const modalPanel = document.getElementById('modal-panel');
+  const isSettingsModal = modeClass === true || modeClass === 'settings';
+  const isVsModal = modeClass === 'vs';
   modalPanel.classList.toggle('sf-settings-mode', isSettingsModal);
+  modalPanel.classList.toggle('vs-modal-mode', isVsModal);
+  if (!isVsModal) activeVsController = null;
+
   const closeBtn = document.getElementById('modal-close');
   if (isSettingsModal) {
     closeBtn.innerHTML = `<svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`;
@@ -6794,52 +7270,335 @@ function openModal(title, htmlBuilder, isSettingsModal = false) {
   modalPanel.classList.add('open');
 }
 
-document.getElementById('modal-close').onclick = () => {
-  const modalPanel = document.getElementById('modal-panel');
-  modalPanel.classList.remove('open', 'sf-settings-mode');
-};
+document.getElementById('modal-close').onclick = closeModalPanel;
 document.getElementById('btn-play').onclick = startMatch;
 
-function openFightersAndOpponentModal(focusOpponent = false) {
-  openModal(focusOpponent ? 'Select Your Opponent' : 'Fighters & Select Opponent', (body) => {
-    const note = document.createElement('div');
-    note.style.cssText = 'font-size:12px;color:#9aa7cc;margin-bottom:8px;';
-    note.textContent = 'Select any unlocked Fighter as your Player, and choose ANY Opponent to fight!';
-    body.appendChild(note);
+window.addEventListener('keydown', (e) => {
+  if (!activeVsController) return;
+  const modalPanel = document.getElementById('modal-panel');
+  if (!modalPanel.classList.contains('open') || !modalPanel.classList.contains('vs-modal-mode')) return;
+  if (e.code === 'ArrowLeft') {
+    e.preventDefault();
+    activeVsController.step(-1);
+  } else if (e.code === 'ArrowRight') {
+    e.preventDefault();
+    activeVsController.step(1);
+  } else if (e.code === 'Enter') {
+    e.preventDefault();
+    activeVsController.confirm();
+  } else if (e.code === 'Escape') {
+    e.preventDefault();
+    closeModalPanel();
+  }
+});
 
-    FIGHTERS.forEach((f, i) => {
-      const unlocked = isFighterUnlocked(f.id);
-      const row = document.createElement('div'); row.className = 'setting-row';
-      row.innerHTML = `
-        <div><strong style="color:${escapeHtml(f.accent)}">${escapeHtml(f.name)}</strong> ${unlocked ? '' : '<small style="color:#ffb800;">(LOCKED)</small>'}<br><small style="color:#9aa7cc">${escapeHtml(f.desc)}</small></div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          ${unlocked
-            ? `<button class="pill-btn ${STATE.selectedHeroIdx === i ? 'active' : ''}" data-role="hero" data-i="${i}">Player</button>`
-            : `<button class="pill-btn locked-btn" data-role="unlock" data-i="${i}">Mission</button>`
+/* ---- PRO VS OPPONENT CAROUSEL / SLIPPING SELECTOR ---- */
+function openFightersAndOpponentModal(focusOpponent = false) {
+  let highlightedOppIdx = Math.max(0, Math.min(FIGHTERS.length - 1, STATE.selectedRivalIdx));
+
+  openModal(focusOpponent ? 'VS Opponent Selector' : 'VS Matchup & Fighters', (body) => {
+    const shell = document.createElement('div');
+    shell.className = 'vs-shell';
+
+    shell.innerHTML = `
+      <div class="vs-stage">
+        <div class="vs-fighter-panel player" id="vs-player-card">
+          <div class="vs-portrait" id="vs-p1-portrait"></div>
+          <div class="vs-info">
+            <div class="vs-role-row">
+              <span class="vs-role-tag">YOU • PLAYER</span>
+              <span class="vs-role-tag" style="color:#42e64d;border-color:rgba(66,230,77,0.55);background:rgba(66,230,77,0.14);">READY</span>
+            </div>
+            <div class="vs-name" id="vs-p1-name"></div>
+            <div class="vs-desc" id="vs-p1-desc"></div>
+            <div class="vs-stats">
+              <div class="vs-stat-line"><span>PWR</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p1-pwr"></div></div></div>
+              <div class="vs-stat-line"><span>SPD</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p1-spd"></div></div></div>
+              <div class="vs-stat-line"><span>DEF</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p1-def"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-emblem"><div class="vs-emblem-circle">VS</div></div>
+
+        <div class="vs-fighter-panel opponent" id="vs-opp-card">
+          <div class="vs-portrait" id="vs-p2-portrait"></div>
+          <div class="vs-info">
+            <div class="vs-role-row">
+              <span class="vs-role-tag">OPPONENT</span>
+              <span class="vs-lock-tag" id="vs-p2-lock-badge" style="display:none;">LOCKED • MISSION</span>
+            </div>
+            <div class="vs-name" id="vs-p2-name"></div>
+            <div class="vs-desc" id="vs-p2-desc"></div>
+            <div class="vs-stats">
+              <div class="vs-stat-line"><span>PWR</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p2-pwr"></div></div></div>
+              <div class="vs-stat-line"><span>SPD</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p2-spd"></div></div></div>
+              <div class="vs-stat-line"><span>DEF</span><div class="vs-stat-track"><div class="vs-stat-fill" id="vs-p2-def"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-player-switch-row ${focusOpponent ? '' : 'prioritized'}">
+        <span class="vs-row-lbl">Your Fighter:</span>
+        <div class="vs-player-pills" id="vs-player-pills"></div>
+      </div>
+
+      <div class="vs-slip-section">
+        <div class="vs-slip-head">
+          <span>Slip / Drag Opponent Carousel</span>
+          <span id="vs-opp-counter" style="color:var(--cyan);">1 / ${FIGHTERS.length}</span>
+        </div>
+        <div class="vs-slip-wrap">
+          <button class="vs-slip-arrow" id="vs-slip-prev" aria-label="Previous Opponent">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <div class="vs-slip-track" id="vs-slip-track"></div>
+          <button class="vs-slip-arrow" id="vs-slip-next" aria-label="Next Opponent">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="vs-footer-actions">
+        <span class="vs-hint-txt">Tip: Drag/Wheel strip or press &larr;/&rarr; keys • Locked opponents can still be fought to unlock!</span>
+        <div class="vs-btn-group">
+          <button class="vs-confirm-btn" id="vs-btn-confirm">CONFIRM VS</button>
+          <button class="vs-fight-btn" id="vs-btn-fight">FIGHT NOW</button>
+        </div>
+      </div>
+    `;
+
+    body.appendChild(shell);
+
+    const p1Portrait = shell.querySelector('#vs-p1-portrait');
+    const p1Name = shell.querySelector('#vs-p1-name');
+    const p1Desc = shell.querySelector('#vs-p1-desc');
+    const p1Pwr = shell.querySelector('#vs-p1-pwr');
+    const p1Spd = shell.querySelector('#vs-p1-spd');
+    const p1Def = shell.querySelector('#vs-p1-def');
+
+    const oppCard = shell.querySelector('#vs-opp-card');
+    const p2Portrait = shell.querySelector('#vs-p2-portrait');
+    const p2Name = shell.querySelector('#vs-p2-name');
+    const p2Desc = shell.querySelector('#vs-p2-desc');
+    const p2Pwr = shell.querySelector('#vs-p2-pwr');
+    const p2Spd = shell.querySelector('#vs-p2-spd');
+    const p2Def = shell.querySelector('#vs-p2-def');
+    const p2LockBadge = shell.querySelector('#vs-p2-lock-badge');
+
+    const playerPillsEl = shell.querySelector('#vs-player-pills');
+    const slipTrack = shell.querySelector('#vs-slip-track');
+    const oppCounter = shell.querySelector('#vs-opp-counter');
+
+    function refreshPlayerStage() {
+      const hero = FIGHTERS[STATE.selectedHeroIdx] || FIGHTERS[0];
+      setPortrait(p1Portrait, hero);
+      p1Name.textContent = hero.name;
+      p1Desc.textContent = hero.desc;
+      p1Pwr.style.width = `${hero.power}%`;
+      p1Spd.style.width = `${hero.speed}%`;
+      p1Def.style.width = `${hero.defense}%`;
+
+      playerPillsEl.innerHTML = '';
+      FIGHTERS.forEach((f, idx) => {
+        const unlocked = isFighterUnlocked(f.id);
+        const btn = document.createElement('button');
+        btn.className = `vs-mini-pill ${idx === STATE.selectedHeroIdx ? 'active' : ''} ${unlocked ? '' : 'locked'}`;
+        btn.innerHTML = `${unlocked ? '' : '&#128274; '}${escapeHtml(f.shortName)}`;
+        btn.onclick = () => {
+          if (!unlocked) {
+            closeModalPanel();
+            openSectionPage('mission', 'arena');
+            return;
           }
-          <button class="pill-btn ${STATE.selectedRivalIdx === i ? 'active' : ''}" data-role="rival" data-i="${i}">Opponent</button>
-        </div>`;
-      body.appendChild(row);
-    });
-    body.querySelectorAll('button').forEach((btn) => {
-      btn.onclick = () => {
-        const i = Number(btn.dataset.i);
-        if (btn.dataset.role === 'unlock') {
-          document.getElementById('modal-panel').classList.remove('open');
-          openSectionPage('mission', 'arena');
-          return;
-        }
-        if (btn.dataset.role === 'hero') {
-          STATE.selectedHeroIdx = i;
-          fighterCarouselOffset = i;
-        } else {
-          STATE.selectedRivalIdx = i;
-        }
-        renderMenuFighterCards(); updatePreviewInfo(); spawnMenuShowcase();
-        openFightersAndOpponentModal(focusOpponent);
+          STATE.selectedHeroIdx = idx;
+          fighterCarouselOffset = idx;
+          renderMenuFighterCards();
+          updatePreviewInfo();
+          spawnMenuShowcase();
+          refreshPlayerStage();
+        };
+        playerPillsEl.appendChild(btn);
+      });
+    }
+
+    const slipCards = [];
+    FIGHTERS.forEach((f, idx) => {
+      const unlocked = isFighterUnlocked(f.id);
+      const card = document.createElement('div');
+      card.className = 'vs-slip-card';
+      card.dataset.idx = String(idx);
+
+      const pwrChip = document.createElement('div');
+      pwrChip.className = 'vs-pwr-chip';
+      pwrChip.textContent = `${f.power}`;
+      card.appendChild(pwrChip);
+
+      if (!unlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'vs-card-badge';
+        badge.innerHTML = `<svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:#ffb800;"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg>`;
+        card.appendChild(badge);
+      }
+
+      const thumb = document.createElement('div');
+      thumb.className = 'vs-slip-card-thumb';
+      setPortrait(thumb, f);
+
+      const nm = document.createElement('div');
+      nm.className = 'vs-slip-card-name';
+      nm.textContent = f.shortName;
+
+      card.append(thumb, nm);
+      card.onclick = () => {
+        if (wasDragged) return;
+        selectOpponentIndex(idx, true);
       };
+      slipTrack.appendChild(card);
+      slipCards.push(card);
     });
-  }, false);
+
+    function centerCardInTrack(idx, smooth = true) {
+      const card = slipCards[idx];
+      if (!card) return;
+      const targetScroll = card.offsetLeft - (slipTrack.clientWidth - card.offsetWidth) * 0.5;
+      if (smooth) slipTrack.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      else slipTrack.scrollLeft = targetScroll;
+    }
+
+    function refreshOpponentStage(idx) {
+      const opp = FIGHTERS[idx] || FIGHTERS[0];
+      const unlocked = isFighterUnlocked(opp.id);
+      setPortrait(p2Portrait, opp);
+      p2Name.textContent = opp.name;
+      p2Desc.textContent = opp.desc;
+      p2Pwr.style.width = `${opp.power}%`;
+      p2Spd.style.width = `${opp.speed}%`;
+      p2Def.style.width = `${opp.defense}%`;
+      oppCard.classList.toggle('is-locked', !unlocked);
+      p2LockBadge.style.display = unlocked ? 'none' : 'inline-block';
+      oppCounter.textContent = `${idx + 1} / ${FIGHTERS.length}`;
+
+      slipCards.forEach((c, i) => c.classList.toggle('active', i === idx));
+    }
+
+    function selectOpponentIndex(idx, smooth = true) {
+      const total = FIGHTERS.length;
+      highlightedOppIdx = ((idx % total) + total) % total;
+      refreshOpponentStage(highlightedOppIdx);
+      centerCardInTrack(highlightedOppIdx, smooth);
+    }
+
+    p2LockBadge.onclick = () => {
+      closeModalPanel();
+      openSectionPage('mission', 'arena');
+    };
+
+    shell.querySelector('#vs-slip-prev').onclick = () => selectOpponentIndex(highlightedOppIdx - 1, true);
+    shell.querySelector('#vs-slip-next').onclick = () => selectOpponentIndex(highlightedOppIdx + 1, true);
+
+    slipTrack.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > 0 || Math.abs(e.deltaX) > 0) {
+        e.preventDefault();
+        const dir = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) > 0 ? 1 : -1;
+        selectOpponentIndex(highlightedOppIdx + dir, true);
+      }
+    }, { passive: false });
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let wasDragged = false;
+    let snapTimer = null;
+
+    function selectNearestCard() {
+      const center = slipTrack.scrollLeft + slipTrack.clientWidth * 0.5;
+      let bestIdx = highlightedOppIdx;
+      let bestDist = Infinity;
+      slipCards.forEach((c, i) => {
+        const cCenter = c.offsetLeft + c.offsetWidth * 0.5;
+        const d = Math.abs(cCenter - center);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      selectOpponentIndex(bestIdx, true);
+    }
+
+    slipTrack.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      wasDragged = false;
+      dragStartX = e.clientX;
+      dragStartScroll = slipTrack.scrollLeft;
+      slipTrack.classList.add('dragging');
+      clearTimeout(snapTimer);
+    });
+
+    slipTrack.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) wasDragged = true;
+      slipTrack.scrollLeft = dragStartScroll - dx;
+    });
+
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      slipTrack.classList.remove('dragging');
+      if (wasDragged) {
+        selectNearestCard();
+        setTimeout(() => { wasDragged = false; }, 60);
+      }
+    };
+    slipTrack.addEventListener('pointerup', endDrag);
+    slipTrack.addEventListener('pointercancel', endDrag);
+    slipTrack.addEventListener('pointerleave', endDrag);
+
+    slipTrack.addEventListener('scroll', () => {
+      if (isDragging) return;
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => {
+        const center = slipTrack.scrollLeft + slipTrack.clientWidth * 0.5;
+        let bestIdx = highlightedOppIdx;
+        let bestDist = Infinity;
+        slipCards.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.offsetWidth * 0.5;
+          const d = Math.abs(cCenter - center);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        if (bestIdx !== highlightedOppIdx) {
+          highlightedOppIdx = bestIdx;
+          refreshOpponentStage(highlightedOppIdx);
+        }
+      }, 90);
+    }, { passive: true });
+
+    function confirmOpponentSelection() {
+      STATE.selectedRivalIdx = highlightedOppIdx;
+      renderMenuFighterCards();
+      updatePreviewInfo();
+      closeModalPanel();
+      const opp = FIGHTERS[STATE.selectedRivalIdx];
+      showToast(`VS Opponent Locked: ${opp ? opp.shortName : 'Opponent'}!`, 'success');
+    }
+
+    shell.querySelector('#vs-btn-confirm').onclick = confirmOpponentSelection;
+    shell.querySelector('#vs-btn-fight').onclick = () => {
+      STATE.selectedRivalIdx = highlightedOppIdx;
+      renderMenuFighterCards();
+      updatePreviewInfo();
+      closeModalPanel();
+      startMatch();
+    };
+
+    activeVsController = {
+      step: (delta) => selectOpponentIndex(highlightedOppIdx + delta, true),
+      confirm: confirmOpponentSelection
+    };
+
+    refreshPlayerStage();
+    refreshOpponentStage(highlightedOppIdx);
+    requestAnimationFrame(() => centerCardInTrack(highlightedOppIdx, false));
+  }, 'vs');
 }
 
 /* ---- ORNATE SHADOW-FIGHT STYLE SETTINGS MODAL ---- */
@@ -7036,7 +7795,7 @@ function openSettingsModal() {
 
     shell.append(navCol, panel);
     body.appendChild(shell);
-  }, true);
+  }, 'settings');
 }
 
 document.getElementById('btn-character').onclick = () => openFightersAndOpponentModal(false);
